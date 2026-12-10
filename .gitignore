@@ -1,0 +1,10 @@
+bin/
+obj/
+dist/
+native/build/
+native/**/build/
+.vs/
+.idea/
+*.user
+build/
+Generated/

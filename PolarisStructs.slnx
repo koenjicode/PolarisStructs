@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/vendor/">
+    <Project Path="vendor/InteropGenerator/InteropGenerator.csproj" />
+    <Project Path="vendor/InteropGenerator.Runtime/InteropGenerator.Runtime.csproj" />
+  </Folder>
+  <Project Path="PolarisStructs/PolarisStructs.csproj" />
+</Solution>

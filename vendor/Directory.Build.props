@@ -1,0 +1,4 @@
+<Project>
+  <!-- Stops the repo-root Directory.Build.props from applying to the vendored projects, which keep
+       the settings in their own .csproj files as upstream ships them. -->
+</Project>
