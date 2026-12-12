@@ -11,6 +11,17 @@ public unsafe partial struct GameContext
     [StaticAddress("48 8B 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 5D 6F", 3, isPointer: true)]
     public static partial GameContext* Instance();
 
+    /// <summary>The match settings of the current game mode context, or null (+5A1EFE0; resolved through a call
+    /// site).</summary>
+    [MemberFunction("E8 ?? ?? ?? ?? 48 8B F8 48 85 C0 74 49 0F BE 5B 18", 1)]
+    public partial Match.MatchSettings* GetMatchSettings();
+
+    /// <summary>Which DLC fighters the player has the licence for.</summary>
+    [FieldOffset(0x30)] public Data.FighterLicences* FighterLicences;
+
+    /// <summary>Arcade's state. It exists in every mode.</summary>
+    [FieldOffset(0x40)] public Flow.ArcadeState* Arcade;
+
     /// <summary>When set, the battle scene skips <see cref="BattleModule.UpdateFrame"/> (the battle is paused).</summary>
     [FieldOffset(0x15AC)] public bool IsBattlePaused;
 }

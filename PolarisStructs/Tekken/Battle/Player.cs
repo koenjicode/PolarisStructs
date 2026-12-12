@@ -9,6 +9,10 @@ namespace PolarisStructs.Tekken.Battle;
 [StructLayout(LayoutKind.Explicit, Size = 0x64B0)]
 public unsafe partial struct Player
 {
+    /// <summary>The CPU level of the fighter in the running match, as <see cref="Match.MatchPlayerSetup.CpuLevel"/>. It sits
+    /// in the player entry, 0x10 before this struct; the CPU reads it there (+191A880).</summary>
+    public static int* GetCpuLevel(Player* player) => (int*)((byte*)player - 0x10);
+
     /// <summary>5 = inactive.</summary>
     [FieldOffset(0x164)] public byte State;
 
