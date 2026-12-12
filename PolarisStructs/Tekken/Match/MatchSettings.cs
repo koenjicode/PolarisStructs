@@ -40,6 +40,13 @@ public unsafe partial struct MatchSettings
     /// <summary>Stage key matching <see cref="StageId"/> (C string).</summary>
     [FieldOffset(0x1A4), FixedSizeArray(isString: true)] internal FixedSizeArray255<byte> _stageKey;
 
+    /// <summary>Rounds a player needs to win the match. The game's options offer 1 to <see cref="MaxRoundsToWin"/>; the
+    /// versus modes copy the player's choice here before the loading screen, and battle setup (+58C4530) reads it.</summary>
+    [FieldOffset(0x2A8)] public int RoundsToWin;
+
+    /// <summary>The highest <see cref="RoundsToWin"/> the game's options offer.</summary>
+    public const int MaxRoundsToWin = 5;
+
     /// <summary>Set to 0 by Versus, Practice and Tekken Ball when they prepare a match. Arcade puts the
     /// index of the match here, from 0, and the HUD makes "Stage N" from it.</summary>
     [FieldOffset(0x2B0)] public int Unk2B0;
