@@ -11,8 +11,13 @@ public unsafe partial struct BattleModule
     /// <summary>Simulated battle frame number.</summary>
     [FieldOffset(0x14)] public int FrameNumber;
 
-    /// <summary>Battle mode ID (3, 4, 5, 8, 10, 0x15 and 0x20 seen; meanings not mapped).</summary>
+    /// <summary>What the battle is doing now; picks the per-frame update (+1866320). <see cref="ModeFighting"/> is the
+    /// round itself; 3, 5, 8, 10, 0x15 and 0x20 are also seen, 3 before a round starts.</summary>
     [FieldOffset(0x28)] public int BattleMode;
+
+    /// <summary><see cref="BattleMode"/> while a round is fought (+185CB00). It lasts until a few frames after the
+    /// knockout or time up, when the winner is decided.</summary>
+    public const int ModeFighting = 4;
 
     [FieldOffset(0x340)] public int Round;
 

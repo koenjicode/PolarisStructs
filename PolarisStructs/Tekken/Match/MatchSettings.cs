@@ -104,6 +104,20 @@ public struct MatchPlayerSetup
 {
     [FieldOffset(0x0)] public int FighterId;
 
+    /// <summary>Max health, <see cref="DefaultMaxHealth"/> in a normal match. The round setup (+1910BF0) adds the fighter's
+    /// own bonus and scales the sum with the stage rules, which gives <see cref="Player.MaxHealth"/>.</summary>
+    /// <remarks>Versus doesn't write this or the two fields below; story and Tekken Ball do, and put the defaults back.</remarks>
+    [FieldOffset(0xC)] public int MaxHealth;
+
+    /// <summary>The game always sets this to the same value as <see cref="MaxHealth"/>. Its use is not known.</summary>
+    [FieldOffset(0x10)] public int MaxHealth2;
+
+    /// <summary>Health at the start of every round, in percent of the max.</summary>
+    [FieldOffset(0x14)] public float StartHealthPercent;
+
+    /// <summary>The <see cref="MaxHealth"/> of a normal match.</summary>
+    public const int DefaultMaxHealth = 190;
+
     /// <summary>CPU difficulty of the player: 0..4, the five levels of character select, or
     /// <see cref="NoCpuLevel"/>. Set it through <see cref="MatchSettings.SetCpuLevel"/>.</summary>
     [FieldOffset(0x74)] public int CpuLevel;

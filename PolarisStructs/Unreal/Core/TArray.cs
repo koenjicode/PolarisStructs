@@ -1,13 +1,14 @@
 namespace PolarisStructs.Unreal.Core;
 
 /// <summary>Unreal's dynamic array: a heap buffer, its element count and its capacity.</summary>
-/// <remarks>Read-only view: growing or freeing it needs the engine allocator, which is not mapped.</remarks>
-[StructLayout(LayoutKind.Explicit, Size = 0x10)]
+/// <remarks>Read-only view: growing or freeing it needs the engine allocator, which is not mapped. Sequential on
+/// purpose: .NET refuses to load a generic type with explicit layout.</remarks>
+[StructLayout(LayoutKind.Sequential)]
 public unsafe struct TArray<T> where T : unmanaged
 {
-    [FieldOffset(0x0)] public T* Data;
-    [FieldOffset(0x8)] public int Num;
-    [FieldOffset(0xC)] public int Max;
+    public T* Data;
+    public int Num;
+    public int Max;
 
     public readonly Span<T> AsSpan() => Data == null || Num <= 0 ? Span<T>.Empty : new Span<T>(Data, Num);
 
