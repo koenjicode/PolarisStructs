@@ -8,7 +8,7 @@ public unsafe partial struct BattleModule
     /// <summary>The battle module, or null outside a battle.</summary>
     public static BattleModule* Instance() => ModuleRegistry.Get<BattleModule>(ModuleType.Battle);
 
-    /// <summary>Simulated battle frame number.</summary>
+    /// <summary>Simulated battle frame number. Starts at 1 again for each intro and each round.</summary>
     [FieldOffset(0x14)] public int FrameNumber;
 
     /// <summary>What the battle is doing now; picks the per-frame update (+1866320). <see cref="ModeFighting"/> is the
@@ -19,7 +19,66 @@ public unsafe partial struct BattleModule
     /// knockout or time up, when the winner is decided.</summary>
     public const int ModeFighting = 4;
 
+    /// <summary><see cref="BattleMode"/> while the fighter of player 0 plays its intro (+185F090).</summary>
+    public const int ModeIntroPlayer0 = 0;
+
+    /// <summary><see cref="BattleMode"/> while the fighter of player 1 plays its intro (+185F3F0).</summary>
+    public const int ModeIntroPlayer1 = 1;
+
+    /// <summary><see cref="BattleMode"/> when only one fighter plays an intro (+185F090); see
+    /// <see cref="GetIntroPlayer"/>.</summary>
+    public const int ModeSingleIntro = 2;
+
+    /// <summary><see cref="BattleMode"/> while the round is announced, up to "Fight" (+1860B30).</summary>
+    public const int ModeRoundCall = 3;
+
+    /// <summary><see cref="BattleMode"/> in Practice, in place of <see cref="ModeFighting"/> (+185E9A0).</summary>
+    public const int ModePractice = 0x15;
+
+    /// <summary>The current round, from 1. It goes up when the round is set up, before <see cref="ModeRoundCall"/>.</summary>
     [FieldOffset(0x340)] public int Round;
+
+    /// <summary>The round is decided: someone was knocked out or the time is up. Set a few frames before
+    /// <see cref="BattleMode"/> leaves <see cref="ModeFighting"/>.</summary>
+    [FieldOffset(0x344)] public bool IsRoundDecided;
+
+    /// <summary>The side that won: 0 or 1. <see cref="NoWinner"/> until that is decided. The after-battle menu compares it
+    /// with the player's side (+5C697F0).</summary>
+    [FieldOffset(0x3B8)] public byte WinnerSide;
+
+    /// <summary><see cref="WinnerSide"/> before a winner is decided (set by +1889D20).</summary>
+    public const byte NoWinner = 0xFE;
+
+    /// <summary>With <see cref="SwapIntros"/>: 2 swaps the fighters of the two intros. The name is ours.</summary>
+    [FieldOffset(0x438)] public int IntroKind;
+
+    [FieldOffset(0x460)] public bool SwapIntros;
+
+    /// <summary>The player ID of the fighter whose intro plays, or -1 when none does. Worked out as the intro updates
+    /// do.</summary>
+    public static int GetIntroPlayer(BattleModule* battle, Player* player0)
+    {
+        int player;
+        switch (battle->BattleMode)
+        {
+            case ModeIntroPlayer0:
+                player = 0;
+                break;
+
+            case ModeIntroPlayer1:
+                player = 1;
+                break;
+
+            case ModeSingleIntro:
+                player = player0 != null && player0->State == 1 && player0->IntroState == 1 ? 0 : 1;
+                break;
+
+            default:
+                return -1;
+        }
+
+        return battle->IntroKind == 2 && battle->SwapIntros ? 1 - player : player;
+    }
 
     /// <summary>Simulates one battle frame (+185B220). Called by the battle scene unless
     /// <see cref="GameContext.IsBattlePaused"/> is set. The arguments are stored in <see cref="TrainingModule"/>.</summary>
