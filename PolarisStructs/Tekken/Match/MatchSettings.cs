@@ -40,6 +40,9 @@ public unsafe partial struct MatchSettings
     /// <summary>Stage key matching <see cref="StageId"/> (C string).</summary>
     [FieldOffset(0x1A4), FixedSizeArray(isString: true)] internal FixedSizeArray255<byte> _stageKey;
 
+    /// <summary>Length of a round in seconds, 0 for no time limit. Battle setup (+58C4530) reads it.</summary>
+    [FieldOffset(0x2A4)] public int RoundSeconds;
+
     /// <summary>Rounds a player needs to win the match. The game's options offer 1 to <see cref="MaxRoundsToWin"/>; the
     /// versus modes copy the player's choice here before the loading screen, and battle setup (+58C4530) reads it.</summary>
     [FieldOffset(0x2A8)] public int RoundsToWin;
@@ -50,6 +53,10 @@ public unsafe partial struct MatchSettings
     /// <summary>Set to 0 by Versus, Practice and Tekken Ball when they prepare a match. Arcade puts the
     /// index of the match here, from 0, and the HUD makes "Stage N" from it.</summary>
     [FieldOffset(0x2B0)] public int Unk2B0;
+
+    /// <summary>The Tournament Settings of this match. Versus copies them from <see cref="Data.SaveData.Tournament"/> when the
+    /// mode starts (+5D687A0), and clears them when it ends (+5D5C120).</summary>
+    [FieldOffset(0x6C0)] public MatchTournamentFlags TournamentFlags;
 
     /// <summary>Tekken Ball: ball damage in percent. Character select offers 50 and up in steps of 25.</summary>
     [FieldOffset(0x6C5)] public byte TekkenBallDamage;
@@ -134,4 +141,28 @@ public struct PlayerCustomize
     /// <summary>Below 50: preset costume number. 50: custom (the record's customize data). 51 and up: special
     /// sources (ghosts, arcade, online).</summary>
     [FieldOffset(0x10)] public int CostumeType;
+}
+
+/// <summary><see cref="MatchSettings.TournamentFlags"/>. The names are ours.</summary>
+[Flags]
+public enum MatchTournamentFlags : byte
+{
+    None = 0,
+
+    /// <summary>Tournament Settings are on. The game ignores the other flags without it.</summary>
+    Enabled = 1,
+
+    /// <summary>3 rounds to win, 60 seconds each.</summary>
+    FixedRules = 1 << 1,
+
+    /// <summary>The pause menu cannot be opened (+5CDA1B0). Only for Versus and Tekken Ball (match types 6 and 0xC).</summary>
+    PauseDisabled = 1 << 2,
+
+    /// <summary>The pause button has to be held for 61 frames.</summary>
+    PauseHold = 1 << 3,
+
+    ConfirmRematch = 1 << 4,
+    HideWinStreak = 1 << 5,
+    DisableIntroSkip = 1 << 6,
+    RandomStageRematch = 1 << 7,
 }
