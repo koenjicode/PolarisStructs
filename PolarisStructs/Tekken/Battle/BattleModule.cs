@@ -11,6 +11,10 @@ public unsafe partial struct BattleModule
     /// <summary>Simulated battle frame number. Starts at 1 again for each intro and each round.</summary>
     [FieldOffset(0x14)] public int FrameNumber;
 
+    /// <summary>Battle frames left in the round, 60 to a second. Set to <see cref="StageModule.RoundFrames"/> when the round is
+    /// set up, and counted down while fighting (+185CB00). Means nothing when the round has no time limit.</summary>
+    [FieldOffset(0x1C)] public int FramesLeft;
+
     /// <summary>What the battle is doing now; picks the per-frame update (+1866320). <see cref="ModeFighting"/> is the
     /// round itself; 3, 5, 8, 10, 0x15 and 0x20 are also seen, 3 before a round starts.</summary>
     [FieldOffset(0x28)] public int BattleMode;
@@ -70,7 +74,7 @@ public unsafe partial struct BattleModule
                 break;
 
             case ModeSingleIntro:
-                player = player0 != null && player0->State == 1 && player0->IntroState == 1 ? 0 : 1;
+                player = player0 != null && player0->State == 1 && player0->ControlKind == Player.ControlledByCpu ? 0 : 1;
                 break;
 
             default:

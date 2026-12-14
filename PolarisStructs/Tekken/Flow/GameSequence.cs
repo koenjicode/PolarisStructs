@@ -54,6 +54,10 @@ public enum SceneId : uint
     /// It loads what <see cref="Match.MatchSettings"/> describes, then the sequence moves to <see cref="Battle"/>.</summary>
     Makuai = 0xE4C46B6F,
     Battle = 0x76086B58,
+
+    /// <summary>The battle of Practice, which has a scene of its own: its class derives from <see cref="Battle"/>'s
+    /// (constructor +5CD4DA0). The name is ours.</summary>
+    PracticeBattle = 0x42597774,
     GameOver = 0x140B7354,
     ArcadeGameOver = 0x850C2174,
     Staffroll = 0xA27A239B,

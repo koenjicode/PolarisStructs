@@ -40,6 +40,10 @@ public unsafe partial struct PlayerInfo
     /// <summary>The player's selection record (costume, customize slot, fighter).</summary>
     [FieldOffset(0x20)] public PlayerSelection* Selection;
 
+    /// <summary>How the stage was chosen: stage select sets 1 for a picked stage and 2 for a random one, also when it is the
+    /// Quick Select panel's list.</summary>
+    [FieldOffset(0x48)] public int StageChoice;
+
     /// <summary>Second copy of the fighter; the selection screens set it together with <see cref="FighterId"/>
     /// (purpose not mapped).</summary>
     [FieldOffset(0xE0)] public int FighterIdCopy;

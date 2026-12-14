@@ -10,10 +10,95 @@ public unsafe partial struct PauseMenu
     /// <summary>Which list of entries to show: 9 Arcade, 10 Versus, 11 Versus against a CPU.</summary>
     [FieldOffset(0x80)] public int MenuType;
 
+    /// <summary>The ID of the entry that was picked last.</summary>
+    [FieldOffset(0x88)] public int DecidedItem;
+
+    /// <summary>How many entries the menu has.</summary>
+    [FieldOffset(0x94)] public int EntryCount;
+
+    /// <summary>The index of the entry under the cursor.</summary>
+    [FieldOffset(0x9C)] public int Cursor;
+
+    /// <summary>Whether the menu is on screen.</summary>
+    [FieldOffset(0xAB)] public bool IsOpen;
+
+    /// <summary>The head of the <c>std::map</c> with the entries for each menu type. It is this menu's own copy, made when the
+    /// battle starts, and the menu reads it each time it opens.</summary>
+    [FieldOffset(0x128)] public PauseMenuListNode* Lists;
+
     /// <summary>Sets <see cref="MenuType"/> (+5F35DE0, vtable +0x18). The pause watcher (+5CDA1B0) calls it with the type
     /// for <see cref="Match.MatchSettings.MatchType"/> right before it opens the menu.</summary>
     [MemberFunction("40 53 48 83 EC 30 48 8B 41 78 48 8B D9")]
     public partial void SetMenuType(int menuType);
+
+    /// <summary>The entries for a menu type, or null when the menu has none for it.</summary>
+    public PauseMenuListNode* FindList(int menuType)
+    {
+        if (Lists == null)
+        {
+            return null;
+        }
+
+        var node = Lists->Parent;
+        while (!node->IsNil && node->MenuType != menuType)
+        {
+            node = menuType < node->MenuType ? node->Left : node->Right;
+        }
+
+        return node->IsNil ? null : node;
+    }
+}
+
+/// <summary>An entry in a list of the <see cref="PauseMenu"/>.</summary>
+[StructLayout(LayoutKind.Explicit, Size = 0x8)]
+public struct PauseMenuEntry
+{
+    /// <summary>The key of its <see cref="PauseMenuItemNode"/>. The menu skips an entry whose item doesn't exist.</summary>
+    [FieldOffset(0x0)] public int ItemId;
+
+    [FieldOffset(0x4)] public bool IsEnabled;
+}
+
+/// <summary>A node of <see cref="PauseMenu.Lists"/>: <c>std::map&lt;int, std::vector&lt;PauseMenuEntry&gt;&gt;</c>.</summary>
+[StructLayout(LayoutKind.Explicit, Size = 0x40)]
+public unsafe struct PauseMenuListNode
+{
+    [FieldOffset(0x00)] public PauseMenuListNode* Left;
+    [FieldOffset(0x08)] public PauseMenuListNode* Parent;
+    [FieldOffset(0x10)] public PauseMenuListNode* Right;
+
+    /// <summary>True for the head, which also ends every branch.</summary>
+    [FieldOffset(0x19)] public bool IsNil;
+
+    [FieldOffset(0x20)] public int MenuType;
+
+    // std::vector; the buffer comes from the game's allocator.
+    [FieldOffset(0x28)] public PauseMenuEntry* First;
+    [FieldOffset(0x30)] public PauseMenuEntry* Last;
+    [FieldOffset(0x38)] public PauseMenuEntry* End;
+}
+
+/// <summary>A node of the table with every entry a pause menu can have, a global <c>std::map</c> (+9BE1D38) that the game
+/// fills once at startup.</summary>
+[StructLayout(LayoutKind.Explicit, Size = 0xC8)]
+public unsafe struct PauseMenuItemNode
+{
+    [FieldOffset(0x00)] public PauseMenuItemNode* Left;
+    [FieldOffset(0x08)] public PauseMenuItemNode* Parent;
+    [FieldOffset(0x10)] public PauseMenuItemNode* Right;
+    [FieldOffset(0x19)] public bool IsNil;
+    [FieldOffset(0x20)] public int ItemId;
+
+    /// <summary>The text ID of the label, a <c>std::string</c>.</summary>
+    [FieldOffset(0x28)] public fixed byte Label[0x20];
+
+    /// <summary>The implementation of a <c>std::function&lt;void(PauseMenu*)&gt;</c> (which starts at +0x48), called when the
+    /// entry is picked. It must not be null.</summary>
+    [FieldOffset(0x80)] public nint OnDecided;
+
+    /// <summary>The implementation of a <c>std::function&lt;bool(TaskBase*, PauseMenu*, ObjectCreator&amp;)&gt;</c> (which starts
+    /// at +0x88), called in the menu's fiber once the menu has slid away. True closes the menu, false brings it back.</summary>
+    [FieldOffset(0xC0)] public nint Action;
 }
 
 /// <summary>The HUD of a battle. Only the fields Hemisphere needs are mapped. The name is ours.</summary>

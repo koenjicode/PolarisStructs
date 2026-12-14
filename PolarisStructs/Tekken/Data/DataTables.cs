@@ -11,6 +11,12 @@ public enum DataTableId
 
     /// <summary><c>stage_list.bin</c>, a <see cref="DataTable"/> of <see cref="StageRow"/>.</summary>
     Stages = 0xE,
+
+    /// <summary>The songs of the Jukebox, a <see cref="DataTable"/> of <see cref="SongRow"/>.</summary>
+    Songs = 0x36,
+
+    /// <summary>The series of the Jukebox, a <see cref="DataTable"/> of <see cref="SongSeriesRow"/>.</summary>
+    SongSeries = 0x3F,
 }
 
 /// <summary>Holds the tables the game loads from <c>Binary/fbsdata</c>. The name is ours.</summary>
@@ -99,6 +105,44 @@ public unsafe partial struct StageRow
     /// <param name="stageId">The stage.</param>
     [MemberFunction("81 FA FF 00 00 00 0F 84 ?? ?? ?? ?? 83 FA ?? 0F 87 ?? ?? ?? ?? 48 63 C2 48 8D 15 ?? ?? ?? ?? 0F B6 84 02")]
     public static partial byte* GetKey(void* unused, int stageId);
+}
+
+/// <summary>A row of <see cref="DataTableId.Songs"/>. Only the fields Hemisphere needs are mapped. The name is ours.</summary>
+[StructLayout(LayoutKind.Explicit, Size = 0xD8)]
+public struct SongRow
+{
+    /// <summary>What <see cref="Sound.SoundManager.PlayBgm"/> takes.</summary>
+    [FieldOffset(0x0)] public int BgmId;
+
+    /// <summary>The <see cref="SongSeriesRow.SeriesId"/> it belongs to.</summary>
+    [FieldOffset(0x4)] public sbyte SeriesId;
+
+    /// <summary>For <see cref="UnlockBits.GetState"/>. 0 when the song is always unlocked.</summary>
+    [FieldOffset(0x8)] public uint UnlockId;
+
+    /// <summary>Text ID of the song's name.</summary>
+    [FieldOffset(0x30)] public StdString NameTextId;
+}
+
+/// <summary>A row of <see cref="DataTableId.SongSeries"/>: one game of the series, as the Jukebox groups its songs. Only the
+/// fields Hemisphere needs are mapped. The name is ours.</summary>
+[GenerateInterop]
+[StructLayout(LayoutKind.Explicit, Size = 0x90)]
+public unsafe partial struct SongSeriesRow
+{
+    [FieldOffset(0x0)] public int SeriesId;
+
+    /// <summary>Text ID of the series' name on the tabs of the song list.</summary>
+    [FieldOffset(0x8)] public StdString NameTextId;
+
+    /// <summary>Name of its logo in <c>/Game/UI/Rep_Texture/JB_Logo</c>, such as <c>T_UI_JB_Logo_TK7</c>.</summary>
+    [FieldOffset(0x68)] public StdString LogoTexture;
+
+    /// <summary>Whether the Jukebox leaves a row out (+5BA7080). It looks like a check for DLC.</summary>
+    /// <param name="unused">The game passes its series manager; the function doesn't read it.</param>
+    /// <param name="row">Index of the row.</param>
+    [MemberFunction("48 89 5C 24 08 57 48 83 EC 20 48 8B 0D ?? ?? ?? ?? 8B DA BA 3F 00 00 00 E8 ?? ?? ?? ?? 48 8B F8 48 85 C0 74 58")]
+    public static partial bool IsHidden(void* unused, int row);
 }
 
 /// <summary>Resolves the game's text IDs in the player's language. The name is ours.</summary>

@@ -49,8 +49,16 @@ public unsafe partial struct Player
 
     [FieldOffset(0x3B78)] public Player* Opponent;
 
-    /// <summary>1 on player 0 makes it the one that plays a single intro (+185F090). Other uses are not mapped.</summary>
-    [FieldOffset(0x3BB8)] public int IntroState;
+    /// <summary>Who controls the fighter: <see cref="ControlledByInput"/> or <see cref="ControlledByCpu"/>. Battle setup
+    /// (+58C4530) works it out per side and stores it through +19150F0. 2 and 3 also occur; they are not mapped. With a single
+    /// intro, player 0 plays it when this is 1 (+185F090).</summary>
+    [FieldOffset(0x3BB8)] public int ControlKind;
+
+    /// <summary><see cref="ControlKind"/> of a fighter that follows a player's input, local or online.</summary>
+    public const int ControlledByInput = 0;
+
+    /// <summary><see cref="ControlKind"/> of a fighter the CPU plays.</summary>
+    public const int ControlledByCpu = 1;
 
     /// <summary>A move by ID from this player's moveset; bit 15 of the ID marks an alias (+190FE00).</summary>
     [MemberFunction("4C 8B 81 50 3B 00 00 4D 85 C0 0F 84 ?? ?? ?? ??")]
