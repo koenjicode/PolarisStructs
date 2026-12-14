@@ -17,17 +17,21 @@ public unsafe partial struct UField
 /// <summary>Reflected struct, class or function signature.</summary>
 [GenerateInterop(isInherited: true)]
 [Inherits<UField>]
-[StructLayout(LayoutKind.Explicit, Size = 0x48)]
+[StructLayout(LayoutKind.Explicit, Size = 0x70)]
 public unsafe partial struct UStruct
 {
     /// <summary>Parent class or struct. +0x40, read by the game's <c>FindFunctionByName</c>.</summary>
     [FieldOffset(0x40)] public UStruct* SuperStruct;
+
+    /// <summary>The bytecode of a Blueprint function; empty for a native one. +0x60, read by the game's
+    /// <c>UObject::ProcessEvent</c> (+31A6970).</summary>
+    [FieldOffset(0x60)] public TArray<byte> Script;
 }
 
 /// <summary>A class.</summary>
 [GenerateInterop(isInherited: true)]
 [Inherits<UStruct>]
-[StructLayout(LayoutKind.Explicit, Size = 0x48)]
+[StructLayout(LayoutKind.Explicit, Size = 0x70)]
 public unsafe partial struct UClass
 {
     /// <summary>The function named <paramref name="name"/> on this class, or on its parents when
@@ -40,5 +44,5 @@ public unsafe partial struct UClass
 /// <summary>A reflected function. Call it with <see cref="UObject.ProcessEvent"/>.</summary>
 [GenerateInterop(isInherited: true)]
 [Inherits<UStruct>]
-[StructLayout(LayoutKind.Explicit, Size = 0x48)]
+[StructLayout(LayoutKind.Explicit, Size = 0x70)]
 public unsafe partial struct UFunction;
