@@ -123,4 +123,20 @@ public unsafe partial struct BattleHudWidget
     /// <c>TEXT_000_UI_ARCADE_021</c> and up, and <c>TEXT_000_UI_ARCADE_049</c> for the last match.</summary>
     [MemberFunction("E8 ?? ?? ?? ?? 90 48 8B 4D E0 48 85 C9 74 06 E8 ?? ?? ?? ?? 90 48 8B 0D", 1)]
     public partial void SetStage(FString* textId);
+
+    /// <summary>Shows or hides the game's version text (+2C75110, widget function <c>SetVersionVisibility</c>), through its
+    /// call where the HUD is set up. The HUD hides it for "Hide Version Info In Battle".</summary>
+    [MemberFunction("E8 ?? ?? ?? ?? 49 8B CF E8 ?? ?? ?? ?? 48 8B D8 48 8D 54 24 48", 1)]
+    public partial void SetVersionVisibility(bool visible);
+}
+
+/// <summary>Battle UI checks that are not tied to an object. The name is ours.</summary>
+[GenerateInterop]
+[StructLayout(LayoutKind.Explicit, Size = 0x1)]
+public unsafe partial struct BattleUiChecks
+{
+    /// <summary>Whether the button help of the battle should be hidden now (+6030210): the player's "Hide Button Help
+    /// During Matches", with Tournament Settings on and outside a list of modes. Many screens call it.</summary>
+    [MemberFunction("48 83 EC 28 48 8B 0D ?? ?? ?? ?? 80 B9 B0 A1 11 00 00")]
+    public static partial bool ShouldHideButtonHelp();
 }
