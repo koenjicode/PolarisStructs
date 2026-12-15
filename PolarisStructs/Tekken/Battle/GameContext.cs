@@ -16,6 +16,10 @@ public unsafe partial struct GameContext
     [MemberFunction("E8 ?? ?? ?? ?? 48 8B F8 48 85 C0 74 49 0F BE 5B 18", 1)]
     public partial Match.MatchSettings* GetMatchSettings();
 
+    /// <summary>The battle event hub of the current game mode context, or null (+5A1F520).</summary>
+    [MemberFunction("40 53 48 83 EC 20 48 8B D9 E8 ?? ?? ?? ?? 48 85 C0 74 12 48 8B CB E8 ?? ?? ?? ?? 48 8B 40 10")]
+    public partial BattleEventHub* GetBattleHub();
+
     /// <summary>Which DLC fighters the player has the licence for.</summary>
     [FieldOffset(0x30)] public Data.FighterLicences* FighterLicences;
 
