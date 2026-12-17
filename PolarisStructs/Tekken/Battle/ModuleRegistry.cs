@@ -16,8 +16,10 @@ public enum ModuleType : uint
 [StructLayout(LayoutKind.Explicit, Size = 0x18)]
 public unsafe partial struct ModuleRegistry
 {
-    /// <summary>The registry (+18E6A60 in the build with PE timestamp 1794591136; resolved through a call site).</summary>
-    [MemberFunction("E8 ?? ?? ?? ?? 48 8D 15 ?? ?? ?? ?? 48 8B C8 E8 ?? ?? ?? ?? 48 8B C8 E8 ?? ?? ?? ?? 48 8B D3 48 8B C8 4C 8B 00 41 FF 90 70 02 00 00", 1)]
+    /// <summary>The registry (+18E7AC0 in 3.03.05, PE timestamp 1796739071; +18E6A60 in 3.03). Resolved through a
+    /// call site; the virtual call's offset at the end is left open because 3.03.05 moved it (0x270 to 0x278). All
+    /// three matches call the same function.</summary>
+    [MemberFunction("E8 ?? ?? ?? ?? 48 8D 15 ?? ?? ?? ?? 48 8B C8 E8 ?? ?? ?? ?? 48 8B C8 E8 ?? ?? ?? ?? 48 8B D3 48 8B C8 4C 8B 00 41 FF 90 ?? ?? 00 00", 1)]
     public static partial ModuleRegistry* Instance();
 
     /// <summary>The module registered under <c>*typeHash</c>, or null (+18E6910).</summary>

@@ -6,9 +6,9 @@ namespace PolarisStructs.Tekken.Battle;
 [StructLayout(LayoutKind.Explicit, Size = 0x15B0)]
 public unsafe partial struct GameContext
 {
-    /// <summary>The context, or null before the game creates it. The global is at +9BDC458 in the build with PE
-    /// timestamp 1794591136.</summary>
-    [StaticAddress("48 8B 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 5D 6F", 3, isPointer: true)]
+    /// <summary>The context, or null before the game creates it. The global is at +9BEFCE8 in 3.03.05 (PE timestamp
+    /// 1796739071; +9BDC458 in 3.03). The pattern is a null-checked read of it, unique in both builds.</summary>
+    [StaticAddress("48 8B 0D ?? ?? ?? ?? 48 85 C9 0F 84 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 85 C0 0F 84 ?? ?? ?? ?? 0F 57 C0 0F 11 45 A0", 3, isPointer: true)]
     public static partial GameContext* Instance();
 
     /// <summary>The match settings of the current game mode context, or null (+5A1EFE0; resolved through a call
