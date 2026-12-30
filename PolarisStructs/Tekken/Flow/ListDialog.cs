@@ -27,6 +27,11 @@ public unsafe partial struct ListDialog
     [VirtualFunction(14)]
     public partial void Open(bool unknown1, int unknown2, bool unknown3);
 
+    /// <summary>Closes the open dialog without a pick (+5E86570). It plays its closing animation; <see cref="IsDecided"/> is
+    /// true after it. The only way to close a dialog without entries, which takes no input.</summary>
+    [VirtualFunction(15)]
+    public partial void Close();
+
     /// <summary>The entry the cursor is on, which is the picked one once <see cref="IsDecided"/> (+1299770).</summary>
     [VirtualFunction(21)]
     public partial int GetCursor();
