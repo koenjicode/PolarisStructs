@@ -15,14 +15,20 @@ public unsafe partial struct SoundSystem
 /// <summary>Plays the game's music and sound effects through Wwise. The name is ours.</summary>
 /// <remarks>The music is two Wwise states, <c>BGM_Selector</c> (the song) and <c>FinalRound</c> (its version).</remarks>
 [GenerateInterop]
-[StructLayout(LayoutKind.Explicit, Size = 0x138)]
+[StructLayout(LayoutKind.Explicit, Size = 0x210)]
 public unsafe partial struct SoundManager
 {
     /// <summary>The <see cref="CurrentBgmId"/> while no music plays.</summary>
     public const int NoBgmId = -1;
 
+    /// <summary>The table with the Wwise event of each sound.</summary>
+    [FieldOffset(0x80)] public SoundEventTable* Events;
+
     /// <summary>The music that plays now, or <see cref="NoBgmId"/>.</summary>
     [FieldOffset(0x12C)] public int CurrentBgmId;
+
+    /// <summary>The player's Master volume, 0 to 10.</summary>
+    [FieldOffset(0x1FC)] public int MasterVolume;
 
     /// <summary>Plays a sound effect. The game passes 0xFFFFFFFF as <paramref name="target"/> for menu sounds.</summary>
     [VirtualFunction(5)]
@@ -42,6 +48,48 @@ public unsafe partial struct SoundManager
     /// <param name="bgmId">The music ID.</param>
     [MemberFunction("40 53 48 83 EC 20 48 8B 0D ?? ?? ?? ?? 8B DA BA 3D 00 00 00 E8 ?? ?? ?? ?? 48 85 C0 74 19 8B D3 48 8B C8 E8 ?? ?? ?? ?? 48 85 C0 74 0A 48 83 C0 04")]
     public static partial BgmSelector* GetSelector(void* unused, int bgmId);
+}
+
+/// <summary>The sounds of the <see cref="SoundManager"/>. Only the field Hemisphere needs is mapped. The name is ours.</summary>
+[StructLayout(LayoutKind.Explicit, Size = 0xB0)]
+public unsafe struct SoundEventTable
+{
+    /// <summary>The sound whose event plays all of the music, for as long as the game runs.</summary>
+    public const int Music = 0x2ADC;
+
+    /// <summary>The head of a <c>std::map&lt;int, event*&gt;</c>.</summary>
+    [FieldOffset(0xA8)] public SoundEventNode* Head;
+
+    /// <summary>The <c>AkAudioEvent</c> of a sound, or null when it has none.</summary>
+    public Unreal.CoreUObject.UObject* Find(int soundId)
+    {
+        if (Head == null)
+        {
+            return null;
+        }
+
+        var node = Head->Parent;
+        while (!node->IsNil && node->SoundId != soundId)
+        {
+            node = soundId < node->SoundId ? node->Left : node->Right;
+        }
+
+        return node->IsNil || node->Event == null ? null : *node->Event;
+    }
+}
+
+/// <summary>A node of <see cref="SoundEventTable.Head"/>.</summary>
+[StructLayout(LayoutKind.Explicit, Size = 0x30)]
+public unsafe struct SoundEventNode
+{
+    [FieldOffset(0x00)] public SoundEventNode* Left;
+    [FieldOffset(0x08)] public SoundEventNode* Parent;
+    [FieldOffset(0x10)] public SoundEventNode* Right;
+    [FieldOffset(0x19)] public bool IsNil;
+    [FieldOffset(0x20)] public int SoundId;
+
+    /// <summary>Starts with a pointer to the <c>AkAudioEvent</c>.</summary>
+    [FieldOffset(0x28)] public Unreal.CoreUObject.UObject** Event;
 }
 
 /// <summary>What a music ID sets the Wwise states to: part of the game's music table. The name is ours.</summary>
