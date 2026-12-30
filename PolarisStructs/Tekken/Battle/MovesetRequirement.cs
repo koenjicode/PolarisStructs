@@ -3,7 +3,9 @@ namespace PolarisStructs.Tekken.Battle;
 /// <summary>One entry of a moveset's requirement list (0x14 bytes); a list ends with <see cref="EndOfList"/>. The name is
 /// ours.</summary>
 /// <remarks>Offsets and IDs come from static analysis of the build with PE timestamp 1796739071 (3.03.05): the evaluator
-/// (+187BCC0) switches on <see cref="Id"/>, its callers step through the list 0x14 bytes at a time.</remarks>
+/// (+187BCC0) switches on <see cref="Id"/>, its callers step through the list 0x14 bytes at a time.
+/// The community moveset sheet lists the other IDs, in decimal:
+/// https://docs.google.com/spreadsheets/d/1DBkC-HfqD0KWQNeOTKjJWmPxdbEuCcGZxkPxQpsLkOY (tab Requirements).</remarks>
 [GenerateInterop]
 [StructLayout(LayoutKind.Explicit, Size = 0x14)]
 public unsafe partial struct MovesetRequirement
@@ -18,6 +20,33 @@ public unsafe partial struct MovesetRequirement
 
     /// <summary>The <see cref="Id"/> that ends a requirement list.</summary>
     public const uint EndOfList = 0x44C;
+
+    /// <summary>The opponent's health is below half.</summary>
+    public const uint OpponentHealthBelowHalf = 0x8B;
+
+    /// <summary>The fighter's health is at least <see cref="Param0"/>.</summary>
+    public const uint SelfHealthAtLeast = 0x8C;
+
+    /// <summary>The fighter's health is below <see cref="Param0"/>.</summary>
+    public const uint SelfHealthBelow = 0x8D;
+
+    /// <summary>The opponent's health is at least <see cref="Param0"/>.</summary>
+    public const uint OpponentHealthAtLeast = 0x8E;
+
+    /// <summary>The opponent's health is below <see cref="Param0"/>. The sheet notes it does not work in Practice.</summary>
+    public const uint OpponentHealthBelow = 0x8F;
+
+    /// <summary>The opponent's health is at most <see cref="Param0"/>.</summary>
+    public const uint OpponentHealthAtMost = 0x92;
+
+    /// <summary>The fighter's health is at most <see cref="Param0"/>.</summary>
+    public const uint SelfHealthAtMost = 0x93;
+
+    /// <summary>The fighter's stock level is at least <see cref="Param0"/> (Eddy, Lidia, Heihachi and Clive use stocks).</summary>
+    public const uint SelfStockLevelAtLeast = 0x1EA;
+
+    /// <summary>Heihachi's Warrior Instinct is active: <see cref="Param0"/> 1, or not active: 0.</summary>
+    public const uint SelfWarriorInstinct = 0x1F2;
 
     /// <summary>The fighter is a bear (fighters 23 Kuma and 24 Panda in 3.03.05).</summary>
     public const uint SelfIsBear = 0x2AF;

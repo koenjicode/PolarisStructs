@@ -75,6 +75,26 @@ public unsafe partial struct Player
     /// <summary>True while Heat is active (+1962590, <c>IsDoingZone</c>).</summary>
     [MemberFunction("40 53 48 83 EC 20 48 8D 99 10 25 00 00 48 8B CB")]
     public partial bool IsHeatActive();
+
+    /// <summary>Asks the game's moveset requirement check about this fighter, against its <see cref="Opponent"/>: the same code a
+    /// move uses to decide whether it can come out. Battle only, on the game thread.</summary>
+    /// <param name="requirementId">What to check, such as <see cref="MovesetRequirement.SelfIsBear"/>.</param>
+    /// <param name="value">The requirement's first parameter, such as the health for
+    /// <see cref="MovesetRequirement.SelfHealthBelow"/>. 0 for checks that have none.</param>
+    /// <returns>Whether the requirement holds. False when the game version is not supported.</returns>
+    public bool CheckRequirement(uint requirementId, uint value = 0)
+    {
+        if (MovesetRequirement.Addresses.Check.Value == 0)
+        {
+            return false;
+        }
+
+        var requirement = new MovesetRequirement { Id = requirementId, Param0 = value };
+        fixed (Player* self = &this)
+        {
+            return MovesetRequirement.Check(&requirement, self, Opponent);
+        }
+    }
 }
 
 /// <summary>A move in a moveset (0x448 bytes). Not mapped yet.</summary>
