@@ -26,6 +26,17 @@ public unsafe partial struct PauseMenu
     /// battle starts, and the menu reads it each time it opens.</summary>
     [FieldOffset(0x128)] public PauseMenuListNode* Lists;
 
+    /// <summary>Constructor (+5F2F300 in 3.03.05). It needs 0x168 bytes from the game's allocator, and starts loading the menu's
+    /// widget on the task system. The new menu has no lists; the game copies its own in with vtable +0x8, during a battle.</summary>
+    [MemberFunction("48 89 4C 24 08 53 55 56 57 41 54 41 56 41 57 48 83 EC 50 4C 8B F1 E8 ?? ?? ?? ?? 90 48 8D 05 ?? ?? ?? ?? 49 89 06 49 8D B6 38 01 00 00")]
+    public partial void Ctor();
+
+    /// <summary>Destructor. Also removes the widget.</summary>
+    [VirtualFunction(0)]
+    public partial void Destroy(bool free);
+
+    // vtable +0x10 shows the menu and returns once it has closed: void Open(fiber*). Only for a function that runs as a GameTask.
+
     /// <summary>Sets <see cref="MenuType"/> (+5F35DE0, vtable +0x18). The pause watcher (+5CDA1B0) calls it with the type
     /// for <see cref="Match.MatchSettings.MatchType"/> right before it opens the menu.</summary>
     [MemberFunction("40 53 48 83 EC 30 48 8B 41 78 48 8B D9")]
