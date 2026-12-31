@@ -39,6 +39,9 @@ public unsafe partial struct BattleModule
     /// <summary><see cref="BattleMode"/> in Practice, in place of <see cref="ModeFighting"/> (+185E9A0).</summary>
     public const int ModePractice = 0x15;
 
+    /// <summary>What each side has done in this match, by <see cref="Player.Side"/> (+1910410).</summary>
+    [FieldOffset(0x40), FixedSizeArray] internal FixedSizeArray2<BattleSideRecord> _sides;
+
     /// <summary>The current round, from 1. It goes up when the round is set up, before <see cref="ModeRoundCall"/>.</summary>
     [FieldOffset(0x340)] public int Round;
 
@@ -46,7 +49,8 @@ public unsafe partial struct BattleModule
     /// <see cref="BattleMode"/> leaves <see cref="ModeFighting"/>.</summary>
     [FieldOffset(0x344)] public bool IsRoundDecided;
 
-    /// <summary>The side that won: 0 or 1. <see cref="NoWinner"/> until that is decided. The after-battle menu compares it
+    /// <summary>The side that won the match: 0 or 1, or 0xFF when it is a draw. Set in the same step as the last round's win
+    /// (+186EDD0), and <see cref="NoWinner"/> until then. The after-battle menu compares it
     /// with the player's side (+5C697F0).</summary>
     [FieldOffset(0x3B8)] public byte WinnerSide;
 
@@ -88,6 +92,14 @@ public unsafe partial struct BattleModule
     /// <see cref="GameContext.IsBattlePaused"/> is set. The arguments are stored in <see cref="TrainingModule"/>.</summary>
     [MemberFunction("40 55 53 41 56 48 8B EC 48 83 EC 50 0F 29 74 24 30")]
     public static partial void UpdateFrame(bool flag, float stepTime);
+}
+
+/// <summary>One side's part of <see cref="BattleModule"/>. Only the rounds are mapped. The name is ours.</summary>
+[StructLayout(LayoutKind.Explicit, Size = 0x180)]
+public struct BattleSideRecord
+{
+    /// <summary>Rounds this side has won in the match. A round that ends in a draw counts for both.</summary>
+    [FieldOffset(0x0)] public int RoundsWon;
 }
 
 /// <summary>Training and practice module (type hash <see cref="ModuleType.Training"/>). The name is ours.</summary>
