@@ -19,7 +19,7 @@ public enum DataTableId
     SongSeries = 0x3F,
 }
 
-/// <summary>Holds the tables the game loads from <c>Binary/fbsdata</c>. The name is ours.</summary>
+/// <summary>Holds the tables the game loads from <c>Binary/fbsdata</c>.</summary>
 [GenerateInterop]
 [StructLayout(LayoutKind.Explicit, Size = 0x8)]
 public unsafe partial struct DataTableManager
@@ -63,7 +63,7 @@ public unsafe struct StdString
     }
 }
 
-/// <summary>A row of <see cref="DataTableId.Fighters"/>. Only the fields Hemisphere needs are mapped.</summary>
+/// <summary>A row of <see cref="DataTableId.Fighters"/>.</summary>
 [GenerateInterop]
 [StructLayout(LayoutKind.Explicit, Size = 0x140)]
 public unsafe partial struct FighterRow
@@ -87,7 +87,7 @@ public unsafe partial struct FighterRow
     public static partial byte* GetCode(int fighterId, bool upperCase);
 }
 
-/// <summary>A row of <see cref="DataTableId.Stages"/>. Only the fields Hemisphere needs are mapped.</summary>
+/// <summary>A row of <see cref="DataTableId.Stages"/>.</summary>
 [GenerateInterop]
 [StructLayout(LayoutKind.Explicit, Size = 0x108)]
 public unsafe partial struct StageRow
@@ -107,7 +107,7 @@ public unsafe partial struct StageRow
     public static partial byte* GetKey(void* unused, int stageId);
 }
 
-/// <summary>A row of <see cref="DataTableId.Songs"/>. Only the fields Hemisphere needs are mapped. The name is ours.</summary>
+/// <summary>A row of <see cref="DataTableId.Songs"/>.</summary>
 [StructLayout(LayoutKind.Explicit, Size = 0xD8)]
 public struct SongRow
 {
@@ -124,8 +124,8 @@ public struct SongRow
     [FieldOffset(0x30)] public StdString NameTextId;
 }
 
-/// <summary>A row of <see cref="DataTableId.SongSeries"/>: one game of the series, as the Jukebox groups its songs. Only the
-/// fields Hemisphere needs are mapped. The name is ours.</summary>
+/// <summary>A row of <see cref="DataTableId.SongSeries"/>: one game of the series, as the Jukebox groups its
+/// songs.</summary>
 [GenerateInterop]
 [StructLayout(LayoutKind.Explicit, Size = 0x90)]
 public unsafe partial struct SongSeriesRow
@@ -145,7 +145,7 @@ public unsafe partial struct SongSeriesRow
     public static partial bool IsHidden(void* unused, int row);
 }
 
-/// <summary>Resolves the game's text IDs in the player's language. The name is ours.</summary>
+/// <summary>Resolves the game's text IDs in the player's language.</summary>
 [GenerateInterop]
 [StructLayout(LayoutKind.Explicit, Size = 0x20)]
 public unsafe partial struct TextManager

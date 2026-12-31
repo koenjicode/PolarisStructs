@@ -1,7 +1,7 @@
 namespace PolarisStructs.Tekken.Battle;
 
-/// <summary>Stage module (type hash <see cref="ModuleType.Stage"/>): the rules of the match, filled in by the battle setup
-/// (+58C4530) from <see cref="Match.MatchSettings"/>. Only the fields Hemisphere needs are mapped. The name is ours.</summary>
+/// <summary>Stage module (type hash <see cref="ModuleType.Stage"/>): the rules of the match, filled in by the battle
+/// setup (+58C4530) from <see cref="Match.MatchSettings"/>.</summary>
 [GenerateInterop]
 [StructLayout(LayoutKind.Explicit, Size = 0x168)]
 public unsafe partial struct StageModule

@@ -14,7 +14,7 @@ public unsafe partial struct FName : IEquatable<FName>
     public readonly bool IsNone => ComparisonIndex == 0 && Number == 0;
 
     /// <summary>Constructs the name in place from a UTF-16 string, adding it to the pool if needed.</summary>
-    /// <remarks>+3010050 in the build with PE timestamp 1794591136.</remarks>
+    /// <remarks>+3010050 in 3.03.</remarks>
     [MemberFunction("40 53 48 83 EC 30 45 33 D2 48 89 54 24 20 48 8B D9 48 8B C2 48 85 D2 74 2C")]
     public partial FName* Ctor(char* name, int number);
 

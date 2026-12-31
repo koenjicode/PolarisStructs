@@ -1,11 +1,9 @@
 namespace PolarisStructs.Tekken.Battle;
 
-/// <summary>One entry of a moveset's requirement list (0x14 bytes); a list ends with <see cref="EndOfList"/>. The name is
-/// ours.</summary>
-/// <remarks>Offsets and IDs come from static analysis of the build with PE timestamp 1796739071 (3.03.05): the evaluator
-/// (+187BCC0) switches on <see cref="Id"/>, its callers step through the list 0x14 bytes at a time.
-/// The community moveset sheet lists the other IDs, in decimal:
-/// https://docs.google.com/spreadsheets/d/1DBkC-HfqD0KWQNeOTKjJWmPxdbEuCcGZxkPxQpsLkOY (tab Requirements).</remarks>
+/// <summary>One entry of a moveset's requirement list, which ends with <see cref="EndOfList"/>.</summary>
+/// <remarks>The IDs are from 3.03.05's evaluator (+187BCC0). The community moveset sheet lists the other IDs, in
+/// decimal: https://docs.google.com/spreadsheets/d/1DBkC-HfqD0KWQNeOTKjJWmPxdbEuCcGZxkPxQpsLkOY (tab
+/// Requirements).</remarks>
 [GenerateInterop]
 [StructLayout(LayoutKind.Explicit, Size = 0x14)]
 public unsafe partial struct MovesetRequirement
@@ -57,8 +55,8 @@ public unsafe partial struct MovesetRequirement
     /// <summary>The fighter is female (<see cref="FighterTraits.IsFemale"/>).</summary>
     public const uint SelfIsFemale = 0x2B2;
 
-    /// <summary>The fighter is a big character (fighters 10 Jack-8, 38 Fahkumram, 119 Jack-7 and 123 in 3.03.05). The
-    /// meaning is inferred from that list.</summary>
+    /// <summary>The fighter is a big character (fighters 10 Jack-8, 38 Fahkumram, 119 Jack-7 and 123 in 3.03.05). "Big"
+    /// is our reading of that list.</summary>
     public const uint SelfIsBig = 0x2B3;
 
     /// <summary><see cref="SelfIsMale"/> for the opponent.</summary>
@@ -79,9 +77,9 @@ public unsafe partial struct MovesetRequirement
     public static partial bool Check(MovesetRequirement* requirement, Player* self, Player* opponent);
 }
 
-/// <summary>Per-fighter checks the movesets use, by fighter ID. The name is ours.</summary>
-/// <remarks>Both functions are switches on the fighter ID inside the game, so they follow new fighters. A fighter can be
-/// neither (Jack-8, Azazel, Jack-7, Angel Jin and True Devil Kazuya in 3.03.05). Safe to call outside battle.</remarks>
+/// <summary>Per-fighter checks the movesets use, by fighter ID.</summary>
+/// <remarks>The game decides, so new fighters are covered. A fighter can be neither (Jack-8, Azazel, Jack-7, Angel Jin
+/// and True Devil Kazuya in 3.03.05). Safe to call outside battle.</remarks>
 [GenerateInterop]
 [StructLayout(LayoutKind.Explicit, Size = 0x1)]
 public unsafe partial struct FighterTraits

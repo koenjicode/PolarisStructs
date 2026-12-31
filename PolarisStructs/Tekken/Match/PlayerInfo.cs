@@ -11,7 +11,7 @@ public enum PlayerControlType
 }
 
 /// <summary>One entry of <see cref="PlayerInfoList"/>: who is in a player slot and what they picked on the selection
-/// screens. The screens fill these; the match itself is loaded from <see cref="MatchSettings"/>. The name is ours.</summary>
+/// screens. The screens fill these; the match itself is loaded from <see cref="MatchSettings"/>.</summary>
 [GenerateInterop]
 [StructLayout(LayoutKind.Explicit, Size = 0xE8)]
 public unsafe partial struct PlayerInfo
@@ -34,7 +34,7 @@ public unsafe partial struct PlayerInfo
     [FieldOffset(0x18)] public byte Side;
 
     /// <summary>Whether the after-battle return may re-roll <see cref="Side"/> (a coin flip, when the versus rules
-    /// allow it). Side select sets it from its own choice; the name is ours.</summary>
+    /// allow it). Side select sets it from its own choice.</summary>
     [FieldOffset(0x19)] public bool AllowRandomSide;
 
     /// <summary>The player's selection record (costume, customize slot, fighter).</summary>
@@ -48,8 +48,8 @@ public unsafe partial struct PlayerInfo
     /// (purpose not mapped).</summary>
     [FieldOffset(0xE0)] public int FighterIdCopy;
 
-    /// <summary>Sets the fighter the way the selection screens do (the game's setter plus <see cref="FighterIdCopy"/>):
-    /// a different fighter also resets the costume and customize slot in <see cref="Selection"/>.</summary>
+    /// <summary>Sets the fighter as the selection screens do. A different fighter also resets the costume and customize
+    /// slot.</summary>
     public void SetFighter(int fighterId)
     {
         var previous = FighterId;
@@ -72,7 +72,7 @@ public unsafe partial struct PlayerInfo
 }
 
 /// <summary>A player's selection record, behind <see cref="PlayerInfo.Selection"/>. Only the selection fields are
-/// mapped; the record is much larger. The name is ours.</summary>
+/// mapped; the record is much larger.</summary>
 [StructLayout(LayoutKind.Explicit, Size = 0x15970)]
 public struct PlayerSelection
 {
@@ -89,8 +89,7 @@ public struct PlayerSelection
     [FieldOffset(0x1596C)] public int CustomizeSlot;
 }
 
-/// <summary>The game's list of player slots (a <c>std::vector</c> of <see cref="PlayerInfo"/> pointers). The name is
-/// ours.</summary>
+/// <summary>The game's list of player slots (a <c>std::vector</c> of <see cref="PlayerInfo"/> pointers).</summary>
 [GenerateInterop]
 [StructLayout(LayoutKind.Explicit, Size = 0x18)]
 public unsafe partial struct PlayerInfoList
@@ -110,11 +109,8 @@ public unsafe partial struct PlayerInfoList
     [MemberFunction("48 89 5C 24 10 48 89 74 24 18 57 48 83 EC 20 8B F2 48 8B F9 B9 E8 00 00 00")]
     public partial PlayerInfo* Create(int id);
 
-    /// <summary>
-    /// What side select does after the local user (ID 1) picks a side: the user takes <paramref name="side"/> (also
-    /// kept as <see cref="PlayerSelection.SideSelectChoice"/>, with no random re-roll), and the single-player
-    /// opponent slots (IDs 0 and 3), when present, take the other side.
-    /// </summary>
+    /// <summary>Does what side select does when the local user (ID 1) picks a side: the opponent slots (IDs 0 and 3)
+    /// take the other one, and it is not re-rolled.</summary>
     public void SetLocalUserSide(byte side)
     {
         var user = Find(1);
@@ -136,7 +132,7 @@ public unsafe partial struct PlayerInfoList
         }
     }
 
-    /// <summary>The entry with this ID, created if missing (what the selection screens do).</summary>
+    /// <summary>The entry with this ID, created if missing.</summary>
     public PlayerInfo* FindOrCreate(int id)
     {
         var info = Find(id);

@@ -5,7 +5,7 @@ namespace PolarisStructs.Unreal.Engine;
 [StructLayout(LayoutKind.Explicit, Size = 0x8)]
 public unsafe partial struct FEngineLoop
 {
-    /// <summary>Runs one engine frame on the game thread (+A62800 in the build with PE timestamp 1794591136).</summary>
+    /// <summary>Runs one engine frame on the game thread (+A62800 in 3.03).</summary>
     [MemberFunction("48 8B C4 48 89 48 08 55 57 41 57 48 8D A8 E8 FE FF FF")]
     public partial void Tick();
 }

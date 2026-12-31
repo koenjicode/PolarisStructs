@@ -1,8 +1,7 @@
 namespace PolarisStructs.Tekken.Data;
 
-/// <summary>The list of players the game keeps data for: a vector of <see cref="PlayerDataEntry"/> pointers. The global is
-/// at +9BF13D8 in 3.03.05; the function that copies the local player's data into the save (+5C3F420) reads it. The name is
-/// ours.</summary>
+/// <summary>The list of players the game keeps data for: a vector of <see cref="PlayerDataEntry"/> pointers. The global
+/// is at +9BF13D8 in 3.03.05, read by +5C3F420.</summary>
 [GenerateInterop]
 [StructLayout(LayoutKind.Explicit, Size = 0x18)]
 public unsafe partial struct PlayerDataList
@@ -28,7 +27,7 @@ public unsafe partial struct PlayerDataList
     }
 }
 
-/// <summary>One player of <see cref="PlayerDataList"/>. The name is ours.</summary>
+/// <summary>One player of <see cref="PlayerDataList"/>.</summary>
 [GenerateInterop]
 [StructLayout(LayoutKind.Explicit, Size = 0x28)]
 public unsafe partial struct PlayerDataEntry
@@ -40,7 +39,7 @@ public unsafe partial struct PlayerDataEntry
     [FieldOffset(0x20)] public PlayerData* Data;
 }
 
-/// <summary>A player's play data. Only the per-fighter records are mapped. The name is ours.</summary>
+/// <summary>A player's play data. Only the per-fighter records are mapped.</summary>
 [GenerateInterop]
 [StructLayout(LayoutKind.Explicit, Size = 0x164 + FighterRecord.Size * FighterCount)]
 public unsafe partial struct PlayerData
@@ -57,7 +56,7 @@ public unsafe partial struct PlayerData
 }
 
 /// <summary>A fighter's play data, as the Play Data screen's Character Data pages show it (filled at +5F71AF0). Every
-/// value is an <see cref="ObscuredInt"/>. The name is ours.</summary>
+/// value is an <see cref="ObscuredInt"/>.</summary>
 [GenerateInterop]
 [StructLayout(LayoutKind.Explicit, Size = Size)]
 public unsafe partial struct FighterRecord
@@ -82,8 +81,8 @@ public unsafe partial struct FighterRecord
     [FieldOffset(0x1D4)] public ModeRecord ArcadeQuest;
 }
 
-/// <summary>A fighter's results in one mode. The screen shows <see cref="Wins"/> as wins and the sum of the three counts as
-/// battles; the other two are probably losses and draws. The name is ours.</summary>
+/// <summary>A fighter's results in one mode. The screen shows <see cref="Wins"/> as wins and the sum of the three
+/// counts as battles; the other two are probably losses and draws.</summary>
 [GenerateInterop]
 [StructLayout(LayoutKind.Explicit, Size = 0x30)]
 public unsafe partial struct ModeRecord
@@ -96,7 +95,7 @@ public unsafe partial struct ModeRecord
     [FieldOffset(0x20)] public ObscuredInt LongestWinStreak;
 }
 
-/// <summary>An int the game keeps obscured, 8 bytes. Read it with <see cref="Read"/>. The name is ours.</summary>
+/// <summary>An int the game keeps obscured, 8 bytes. Read it with <see cref="Read"/>.</summary>
 [GenerateInterop]
 [StructLayout(LayoutKind.Explicit, Size = 0x8)]
 public unsafe partial struct ObscuredInt

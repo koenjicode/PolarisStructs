@@ -1,10 +1,10 @@
 namespace PolarisStructs.Tekken.Battle;
 
-/// <summary>One "extra property" of a move: an effect the move fires, such as healing, self damage or a status. The name is
-/// ours; the size is not known, the handler reads the first 0xC bytes.</summary>
-/// <remarks>From static analysis of the build with PE timestamp 1796739071 (3.03.05): the handler (+1899370) switches on
-/// <see cref="Id"/> − 0x8001 through a jump table (+18AAD94, 0x7FF entries). The game also calls it outside movesets, with a
-/// property it builds on the stack and the other arguments zero (+5D911DF in 3.03).</remarks>
+/// <summary>One "extra property" of a move: an effect the move fires, such as healing, self damage or a status. The
+/// size is not known; the handler reads the first 0xC bytes.</summary>
+/// <remarks>From static analysis of 3.03.05: the handler (+1899370) switches on <see cref="Id"/> − 0x8001 through a
+/// jump table (+18AAD94, 0x7FF entries). The game also calls it outside movesets, with a property it builds on the
+/// stack and the other arguments zero (+5D911DF in 3.03).</remarks>
 [GenerateInterop]
 [StructLayout(LayoutKind.Explicit, Size = 0x10)]
 public unsafe partial struct ExtraProperty

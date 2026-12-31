@@ -1,6 +1,6 @@
 namespace PolarisStructs.Tekken.Data;
 
-/// <summary>Character select's panels, in two lists: everyone, and everyone who is unlocked. The name is ours.</summary>
+/// <summary>Character select's panels, in two lists: everyone, and everyone who is unlocked.</summary>
 [GenerateInterop]
 [StructLayout(LayoutKind.Explicit, Size = 0x90)]
 public unsafe partial struct FighterRoster
@@ -14,7 +14,7 @@ public unsafe partial struct FighterRoster
     public partial bool IsAvailable(int fighterId);
 }
 
-/// <summary>DLC fighter licences, reached through <see cref="Battle.GameContext.FighterLicences"/>. The name is ours.</summary>
+/// <summary>DLC fighter licences, reached through <see cref="Battle.GameContext.FighterLicences"/>.</summary>
 [GenerateInterop]
 [StructLayout(LayoutKind.Explicit, Size = 0x10)]
 public unsafe partial struct FighterLicences

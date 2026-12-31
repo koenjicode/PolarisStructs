@@ -10,15 +10,13 @@ public enum ModuleType : uint
     Training = 0xA9AC0036,
 }
 
-/// <summary>Static registry of the battle modules, looked up by type hash. The main way into battle state.
-/// The name is ours (no type info).</summary>
+/// <summary>The battle modules by type hash: the main way into battle state.</summary>
 [GenerateInterop]
 [StructLayout(LayoutKind.Explicit, Size = 0x18)]
 public unsafe partial struct ModuleRegistry
 {
-    /// <summary>The registry (+18E7AC0 in 3.03.05, PE timestamp 1796739071; +18E6A60 in 3.03). Resolved through a
-    /// call site; the virtual call's offset at the end is left open because 3.03.05 moved it (0x270 to 0x278). All
-    /// three matches call the same function.</summary>
+    /// <summary>The registry (+18E7AC0 in 3.03.05; +18E6A60 in 3.03). Resolved through a call site. The virtual call's
+    /// offset at the end is left open, because 3.03.05 moved it.</summary>
     [MemberFunction("E8 ?? ?? ?? ?? 48 8D 15 ?? ?? ?? ?? 48 8B C8 E8 ?? ?? ?? ?? 48 8B C8 E8 ?? ?? ?? ?? 48 8B D3 48 8B C8 4C 8B 00 41 FF 90 ?? ?? 00 00", 1)]
     public static partial ModuleRegistry* Instance();
 
@@ -32,7 +30,7 @@ public unsafe partial struct ModuleRegistry
         return FindByTypeId(&hash);
     }
 
-    /// <summary>Shortcut for <c>Instance()->Find(type)</c>; null if the registry or the module does not exist.</summary>
+    /// <summary>The module of this type, or null when it or the registry does not exist.</summary>
     public static T* Get<T>(ModuleType type) where T : unmanaged
     {
         var registry = Instance();

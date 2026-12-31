@@ -3,8 +3,7 @@ using PolarisStructs.Unreal.CoreUObject;
 
 namespace PolarisStructs.Tekken.Ui;
 
-/// <summary>Base of the game's widgets, <c>UPolarisUserWidget</c>. Only the members Hemisphere needs are mapped. The names of
-/// the fields are ours.</summary>
+/// <summary>Base of the game's widgets, <c>UPolarisUserWidget</c>.</summary>
 [GenerateInterop]
 [Inherits<UObject>]
 [StructLayout(LayoutKind.Explicit, Size = 0x288)]

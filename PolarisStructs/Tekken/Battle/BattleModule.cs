@@ -1,6 +1,6 @@
 namespace PolarisStructs.Tekken.Battle;
 
-/// <summary>Battle module (type hash <see cref="ModuleType.Battle"/>): round, frame and battle mode. The name is ours.</summary>
+/// <summary>Battle module (type hash <see cref="ModuleType.Battle"/>): round, frame and battle mode.</summary>
 [GenerateInterop]
 [StructLayout(LayoutKind.Explicit, Size = 0x4C0)]
 public unsafe partial struct BattleModule
@@ -57,7 +57,7 @@ public unsafe partial struct BattleModule
     /// <summary><see cref="WinnerSide"/> before a winner is decided (set by +1889D20).</summary>
     public const byte NoWinner = 0xFE;
 
-    /// <summary>With <see cref="SwapIntros"/>: 2 swaps the fighters of the two intros. The name is ours.</summary>
+    /// <summary>With <see cref="SwapIntros"/>: 2 swaps the fighters of the two intros.</summary>
     [FieldOffset(0x438)] public int IntroKind;
 
     [FieldOffset(0x460)] public bool SwapIntros;
@@ -94,7 +94,7 @@ public unsafe partial struct BattleModule
     public static partial void UpdateFrame(bool flag, float stepTime);
 }
 
-/// <summary>One side's part of <see cref="BattleModule"/>. Only the rounds are mapped. The name is ours.</summary>
+/// <summary>One side's part of <see cref="BattleModule"/>. Only the rounds are mapped.</summary>
 [StructLayout(LayoutKind.Explicit, Size = 0x180)]
 public struct BattleSideRecord
 {
@@ -102,7 +102,7 @@ public struct BattleSideRecord
     [FieldOffset(0x0)] public int RoundsWon;
 }
 
-/// <summary>Training and practice module (type hash <see cref="ModuleType.Training"/>). The name is ours.</summary>
+/// <summary>Training and practice module (type hash <see cref="ModuleType.Training"/>).</summary>
 [GenerateInterop]
 [StructLayout(LayoutKind.Explicit, Size = 0x38)]
 public unsafe partial struct TrainingModule

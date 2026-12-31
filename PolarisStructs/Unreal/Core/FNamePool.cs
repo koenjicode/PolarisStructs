@@ -2,13 +2,11 @@ using System.Text;
 
 namespace PolarisStructs.Unreal.Core;
 
-/// <summary>The global name table every <see cref="FName"/> indexes into. Only the entry allocator at the start
-/// is mapped.</summary>
-/// <remarks>
-/// Entries live in blocks of 64 KiB. A name's comparison index is <c>block &lt;&lt; 16 | offset / 2</c>. Each entry
-/// starts with a 16-bit header: bit 0 = UTF-16, bits 6..15 = length in characters; the characters follow.
-/// The header layout is the stock UE 5.2 one and still has to be confirmed in game.
-/// </remarks>
+/// <summary>The global name table every <see cref="FName"/> indexes into. Only the entry allocator at the start is
+/// mapped.</summary>
+/// <remarks>Entries live in blocks of 64 KiB. A name's comparison index is <c>block &lt;&lt; 16 | offset / 2</c>. Each
+/// entry starts with a 16-bit header: bit 0 = UTF-16, bits 6..15 = length in characters; the characters follow. The
+/// header layout is UE 5.2's and is not confirmed in game.</remarks>
 [GenerateInterop]
 [StructLayout(LayoutKind.Explicit, Size = 0x10010)]
 public unsafe partial struct FNamePool
@@ -16,7 +14,7 @@ public unsafe partial struct FNamePool
     public const int BlockCount = 8192;
     private const int Stride = 2;
 
-    /// <summary>The pool (UE's <c>NamePoolData</c>), +99BC380 in the build with PE timestamp 1794591136.</summary>
+    /// <summary>The pool (UE's <c>NamePoolData</c>), +99BC380 in 3.03.</summary>
     [StaticAddress("48 8D 05 ?? ?? ?? ?? E9 ?? ?? ?? ?? 4D 85 C0", 3)]
     public static partial FNamePool* Instance();
 

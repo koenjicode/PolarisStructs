@@ -1,6 +1,6 @@
 namespace PolarisStructs.Tekken.Battle;
 
-/// <summary>Battle module that owns the players (type hash <see cref="ModuleType.PlayerManager"/>). The name is ours.</summary>
+/// <summary>Battle module that owns the players (type hash <see cref="ModuleType.PlayerManager"/>).</summary>
 /// <remarks>Player IDs: 0 = 1P, 1 = 2P; some modes use more.</remarks>
 [GenerateInterop]
 [StructLayout(LayoutKind.Explicit, Size = 0x8)]

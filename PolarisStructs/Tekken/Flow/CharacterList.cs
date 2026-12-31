@@ -1,9 +1,9 @@
 namespace PolarisStructs.Tekken.Flow;
 
-/// <summary>The character list of the Quick Select panel (<c>WBP_UI_QuickSelect_CS</c>), with a cursor for each side. Create one,
-/// <see cref="Load"/> it, wait while it <see cref="IsLoading"/>, then <see cref="Open"/> it and start a cursor with
-/// <see cref="StartSide"/>. It closes itself once every started cursor is done. It updates itself on the game's task system and
-/// changes nothing outside itself. The name is ours.</summary>
+/// <summary>The character list of the Quick Select panel (<c>WBP_UI_QuickSelect_CS</c>), with a cursor for each side.
+/// Create one, <see cref="Load"/> it, wait while it <see cref="IsLoading"/>, then <see cref="Open"/> it and start a
+/// cursor with <see cref="StartSide"/>. It closes itself once every started cursor is done. It updates itself on the
+/// game's task system.</summary>
 [GenerateInterop]
 [StructLayout(LayoutKind.Explicit, Size = 0x38)]
 public unsafe partial struct CharacterList

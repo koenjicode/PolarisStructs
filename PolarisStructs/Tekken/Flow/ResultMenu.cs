@@ -2,8 +2,8 @@ using PolarisStructs.Unreal.CoreUObject;
 
 namespace PolarisStructs.Tekken.Flow;
 
-/// <summary>The game's menu at the end of a match (Rematch, Select Character and so on), and Arcade's win window. Only the
-/// members Hemisphere needs are mapped. The name is ours.</summary>
+/// <summary>The game's menu at the end of a match (Rematch, Select Character and so on), and Arcade's win
+/// window.</summary>
 [GenerateInterop]
 [StructLayout(LayoutKind.Explicit, Size = 0x128)]
 public unsafe partial struct ResultMenu

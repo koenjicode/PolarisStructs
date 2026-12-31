@@ -1,8 +1,8 @@
 namespace PolarisStructs.Tekken.Flow;
 
-/// <summary>The game's general dialog: an optional text and a list of entries, such as Arcade's menu after a lost match and
-/// most Yes / No questions. The dialog launcher shows its requests with it too. Create one, add the entries, <see cref="Open"/> it, and <see cref="Destroy"/> it once
-/// <see cref="IsDecided"/>. It updates itself on the game's task system. The name is ours.</summary>
+/// <summary>The game's general dialog: an optional text and a list of entries, such as Arcade's menu after a lost match
+/// and most Yes / No questions. Create one, add the entries, <see cref="Open"/> it, and <see cref="Destroy"/> it once
+/// <see cref="IsDecided"/>. It updates itself on the game's task system.</summary>
 [GenerateInterop]
 [StructLayout(LayoutKind.Explicit, Size = 0x148)]
 public unsafe partial struct ListDialog

@@ -1,11 +1,9 @@
 namespace PolarisStructs.Tekken.Common;
 
-/// <summary>Obfuscated signed 28-bit integer the game uses for HP, gauges and other values cheats would target.
-/// The name is ours; the game has no type info for it.</summary>
-/// <remarks>
-/// Read-only here. Every simulated frame the game checks these values on each player and reports a mismatch, so
-/// writing one needs to keep the related values consistent (see the Ghidra notes, <c>secure_int.md</c>).
-/// </remarks>
+/// <summary>Obfuscated signed 28-bit integer the game uses for HP, gauges and other values cheats would
+/// target.</summary>
+/// <remarks>Read-only here: the game checks these values every battle frame and reports a mismatch (Ghidra notes,
+/// <c>secure_int.md</c>).</remarks>
 [GenerateInterop]
 [StructLayout(LayoutKind.Explicit, Size = 0x10)]
 public unsafe partial struct SecureInt
@@ -16,8 +14,7 @@ public unsafe partial struct SecureInt
     /// <summary>Random pad the value is encoded with.</summary>
     [FieldOffset(0x8)] public long Pad;
 
-    /// <summary>The game's own decoder (+180DA30 in the build with PE timestamp 1794591136). Returns 0 when the
-    /// checksum is bad.</summary>
+    /// <summary>The game's own decoder (+180DA30 in 3.03). Returns 0 when the checksum is bad.</summary>
     [MemberFunction("48 89 5C 24 08 57 48 83 EC 20 48 8B 59 08 8B 39")]
     public partial int Decode();
 

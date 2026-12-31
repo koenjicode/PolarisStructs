@@ -1,8 +1,7 @@
 namespace PolarisStructs.Tekken.Flow;
 
-/// <summary>Arcade's state, reached through <see cref="Battle.GameContext.Arcade"/>. It exists in every mode, but is only
-/// active while an Arcade sequence runs; that sequence resets it when it starts and ends. Only the fields Hemisphere
-/// needs are mapped. The name is ours.</summary>
+/// <summary>Arcade's state, reached through <see cref="Battle.GameContext.Arcade"/>. It exists in every mode, but is
+/// only active while an Arcade sequence runs; that sequence resets it when it starts and ends.</summary>
 [GenerateInterop]
 [StructLayout(LayoutKind.Explicit, Size = 0x40)]
 public unsafe partial struct ArcadeState

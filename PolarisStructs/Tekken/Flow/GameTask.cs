@@ -1,7 +1,7 @@
 namespace PolarisStructs.Tekken.Flow;
 
-/// <summary>A task of the game's task system, which runs a function in a fiber of its own and goes on with it each frame. The
-/// name is ours.</summary>
+/// <summary>A task of the game's task system, which runs a function in a fiber of its own and goes on with it each
+/// frame.</summary>
 [GenerateInterop]
 [StructLayout(LayoutKind.Explicit, Size = 0x68)]
 public unsafe partial struct GameTask

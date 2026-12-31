@@ -1,7 +1,7 @@
 namespace PolarisStructs.Tekken.Flow;
 
 /// <summary>The sequence of <see cref="GameMode.Practice"/>: a <see cref="GameSequence"/> whose scene changes also
-/// store which scene gets the mode's messages. Use these in place of the base changes. The name is ours.</summary>
+/// store which scene gets the mode's messages. Use these in place of the base changes.</summary>
 /// <remarks>Its players are slots 1 (the user) and 0 (the opponent), not 1 and 2.</remarks>
 [GenerateInterop]
 [StructLayout(LayoutKind.Explicit, Size = 0x220)]
@@ -19,7 +19,7 @@ public unsafe partial struct PracticeSequence
     public partial void OpenMakuai();
 }
 
-/// <summary>The sequence of the Tekken Ball versus modes. The name is ours.</summary>
+/// <summary>The sequence of the Tekken Ball versus modes.</summary>
 [StructLayout(LayoutKind.Explicit, Size = 0x90)]
 public unsafe struct TekkenBallSequence
 {
@@ -29,14 +29,14 @@ public unsafe struct TekkenBallSequence
     [FieldOffset(0x88)] public TekkenBallWork* Work;
 }
 
-/// <summary>What <see cref="TekkenBallSequence"/> runs on. Only the field Hemisphere needs is mapped.</summary>
+/// <summary>What <see cref="TekkenBallSequence"/> runs on.</summary>
 [StructLayout(LayoutKind.Explicit, Size = 0x48)]
 public unsafe struct TekkenBallWork
 {
     [FieldOffset(0x28)] public TekkenBallPlayers* Players;
 }
 
-/// <summary>The player slots of a Tekken Ball match. The name is ours.</summary>
+/// <summary>The player slots of a Tekken Ball match.</summary>
 [GenerateInterop]
 [StructLayout(LayoutKind.Explicit, Size = 0x8)]
 public unsafe partial struct TekkenBallPlayers

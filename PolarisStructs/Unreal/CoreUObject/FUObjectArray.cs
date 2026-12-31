@@ -5,7 +5,7 @@ namespace PolarisStructs.Unreal.CoreUObject;
 [StructLayout(LayoutKind.Explicit, Size = 0x30)]
 public unsafe partial struct FUObjectArray
 {
-    /// <summary>+9A62420 in the build with PE timestamp 1794591136.</summary>
+    /// <summary>+9A62420 in 3.03.</summary>
     [StaticAddress("8B 05 ?? ?? ?? ?? 8B 1D ?? ?? ?? ?? 41 0F 45 C4", 2)]
     public static partial FUObjectArray* Instance();
 

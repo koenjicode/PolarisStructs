@@ -1,7 +1,7 @@
 namespace PolarisStructs.Tekken.Battle;
 
-/// <summary>The objects that pass battle events on to the HUD, held by the game mode context (built by +5AB5DE0). Only the
-/// fields Hemisphere needs are mapped. The name is ours.</summary>
+/// <summary>The objects that pass battle events on to the HUD, held by the game mode context (built by
+/// +5AB5DE0).</summary>
 [GenerateInterop]
 [StructLayout(LayoutKind.Explicit, Size = 0x40)]
 public unsafe partial struct BattleEventHub
@@ -10,8 +10,8 @@ public unsafe partial struct BattleEventHub
     [FieldOffset(0x38)] public BattleStatusEvents* Status;
 }
 
-/// <summary>Passes events to the in-battle status display (vtable +8594B20, built by +5A98760). Each of its functions checks
-/// <see cref="IsEnabled"/> first. The name is ours.</summary>
+/// <summary>What <see cref="BattleEventHub"/> passes the events with (vtable +8594B20, built by +5A98760). Each of its
+/// functions checks <see cref="IsEnabled"/> first.</summary>
 [GenerateInterop]
 [StructLayout(LayoutKind.Explicit, Size = 0x10)]
 public unsafe partial struct BattleStatusEvents

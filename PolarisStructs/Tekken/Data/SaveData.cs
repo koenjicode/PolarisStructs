@@ -1,6 +1,6 @@
 namespace PolarisStructs.Tekken.Data;
 
-/// <summary>The player's save data. Only the fields Hemisphere needs are mapped. The name is ours.</summary>
+/// <summary>The player's save data.</summary>
 [GenerateInterop]
 [StructLayout(LayoutKind.Explicit, Size = 0x134308)]
 public unsafe partial struct SaveData
@@ -87,7 +87,7 @@ public unsafe partial struct SaveData
     [FieldOffset(0x134304)] public TextLanguage TextLanguage;
 }
 
-/// <summary>Languages of the game's texts, as the game numbers them. The names are ours.</summary>
+/// <summary>Languages of the game's texts, as the game numbers them.</summary>
 public enum TextLanguage
 {
     Arabic = 0,
@@ -107,8 +107,8 @@ public enum TextLanguage
     ChineseTraditional = 14,
 }
 
-/// <summary>The player's choices on the Tournament Settings screen. The functions also know what the presets stand for. The
-/// name is ours.</summary>
+/// <summary>The player's choices on the Tournament Settings screen. The functions also know what the presets stand
+/// for.</summary>
 [GenerateInterop]
 [StructLayout(LayoutKind.Explicit, Size = 0x4)]
 public unsafe partial struct TournamentOptions
@@ -153,7 +153,7 @@ public unsafe partial struct TournamentOptions
     public partial byte GetHideVersionInfo();
 }
 
-/// <summary>The unlock bits in <see cref="SaveData"/>. The name is ours; the two bit arrays are not mapped.</summary>
+/// <summary>The unlock bits in <see cref="SaveData"/>. The two bit arrays are not mapped.</summary>
 [GenerateInterop]
 [StructLayout(LayoutKind.Explicit, Size = 0x10)]
 public unsafe partial struct UnlockBits

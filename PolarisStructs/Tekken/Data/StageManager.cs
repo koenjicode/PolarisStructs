@@ -1,6 +1,6 @@
 namespace PolarisStructs.Tekken.Data;
 
-/// <summary>Access to the game's stage table by row. The name is ours.</summary>
+/// <summary>Access to the game's stage table by row.</summary>
 [GenerateInterop]
 [StructLayout(LayoutKind.Explicit, Size = 0x8)]
 public unsafe partial struct StageManager

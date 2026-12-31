@@ -2,9 +2,8 @@
 
 namespace PolarisStructs.Tekken.Match;
 
-/// <summary>The settings of the next or current match: fighters, costumes, stage and sides. Character select, stage
-/// select, story and the online code all write here, and the battle scene loads the match from it. One per game mode
-/// context, reached through <see cref="GameContext.GetMatchSettings"/>. The name is ours (no type info).</summary>
+/// <summary>The settings of the next or current match: fighters, costumes, stage and sides. The selection screens,
+/// story and online code write it, and the battle scene loads the match from it.</summary>
 /// <remarks>Player index 0..2. In team (3+ player) modes the setup of players 2+ moves to +0x17180 when the byte at
 /// +0x13D6A is set; that layout is not mapped here.</remarks>
 [GenerateInterop]
@@ -44,8 +43,8 @@ public unsafe partial struct MatchSettings
     /// <summary>Length of a round in seconds, 0 for no time limit. Battle setup (+58C4530) reads it.</summary>
     [FieldOffset(0x2A4)] public int RoundSeconds;
 
-    /// <summary>Rounds a player needs to win the match. The game's options offer 1 to <see cref="MaxRoundsToWin"/>; the
-    /// versus modes copy the player's choice here before the loading screen, and battle setup (+58C4530) reads it.</summary>
+    /// <summary>Rounds a player needs to win the match. The versus modes copy the player's choice here before the
+    /// loading screen, and battle setup (+58C4530) reads it.</summary>
     [FieldOffset(0x2A8)] public int RoundsToWin;
 
     /// <summary>The highest <see cref="RoundsToWin"/> the game's options offer.</summary>
@@ -105,8 +104,7 @@ public unsafe partial struct MatchSettings
     public partial void SetCustomizeSlot(uint index, int slot);
 }
 
-/// <summary>Per-player block of <see cref="MatchSettings"/> (0x84 bytes; only the fields Hemisphere needs are
-/// mapped).</summary>
+/// <summary>Per-player block of <see cref="MatchSettings"/> (0x84 bytes).</summary>
 [StructLayout(LayoutKind.Explicit, Size = 0x84)]
 public struct MatchPlayerSetup
 {
@@ -135,7 +133,7 @@ public struct MatchPlayerSetup
 }
 
 /// <summary>A player's costume record in <see cref="MatchSettings"/> (0x6760 bytes; only the costume type is
-/// mapped). The name is ours.</summary>
+/// mapped).</summary>
 [StructLayout(LayoutKind.Explicit, Size = 0x6760)]
 public struct PlayerCustomize
 {
@@ -144,7 +142,7 @@ public struct PlayerCustomize
     [FieldOffset(0x10)] public int CostumeType;
 }
 
-/// <summary><see cref="MatchSettings.TournamentFlags"/>. The names are ours.</summary>
+/// <summary><see cref="MatchSettings.TournamentFlags"/>.</summary>
 [Flags]
 public enum MatchTournamentFlags : byte
 {

@@ -13,8 +13,8 @@ public unsafe struct StdVector
         First == null ? Span<T>.Empty : new Span<T>(First, checked((int)((Last - First) / sizeof(T))));
 }
 
-/// <summary>Table 0x42, the Options menu: the top list and every settings page. Not one of the extracted
-/// <c>.bin</c> files. The names are ours; layout from the page builder (+5F06280 in 3.03) and the top list (+5F05F20).</summary>
+/// <summary>Table 0x42, the Options menu: the top list and every settings page. Not one of the extracted <c>.bin</c>
+/// files. Layout from the page builder (+5F06280 in 3.03) and the top list (+5F05F20).</summary>
 [StructLayout(LayoutKind.Explicit, Size = 0x50)]
 public struct OptionsTable
 {

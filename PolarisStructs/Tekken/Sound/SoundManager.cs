@@ -1,6 +1,6 @@
 namespace PolarisStructs.Tekken.Sound;
 
-/// <summary>Owns the game's <see cref="SoundManager"/>. The name is ours.</summary>
+/// <summary>Owns the game's <see cref="SoundManager"/>.</summary>
 [GenerateInterop]
 [StructLayout(LayoutKind.Explicit, Size = 0x10)]
 public unsafe partial struct SoundSystem
@@ -12,8 +12,9 @@ public unsafe partial struct SoundSystem
     [FieldOffset(0x8)] public SoundManager* Manager;
 }
 
-/// <summary>Plays the game's music and sound effects through Wwise. The name is ours.</summary>
-/// <remarks>The music is two Wwise states, <c>BGM_Selector</c> (the song) and <c>FinalRound</c> (its version).</remarks>
+/// <summary>Plays the game's music and sound effects through Wwise.</summary>
+/// <remarks>The music is two Wwise states, <c>BGM_Selector</c> (the song) and <c>FinalRound</c> (its
+/// version).</remarks>
 [GenerateInterop]
 [StructLayout(LayoutKind.Explicit, Size = 0x210)]
 public unsafe partial struct SoundManager
@@ -50,7 +51,7 @@ public unsafe partial struct SoundManager
     public static partial BgmSelector* GetSelector(void* unused, int bgmId);
 }
 
-/// <summary>The sounds of the <see cref="SoundManager"/>. Only the field Hemisphere needs is mapped. The name is ours.</summary>
+/// <summary>The sounds of the <see cref="SoundManager"/>.</summary>
 [StructLayout(LayoutKind.Explicit, Size = 0xB0)]
 public unsafe struct SoundEventTable
 {
@@ -92,7 +93,7 @@ public unsafe struct SoundEventNode
     [FieldOffset(0x28)] public Unreal.CoreUObject.UObject** Event;
 }
 
-/// <summary>What a music ID sets the Wwise states to: part of the game's music table. The name is ours.</summary>
+/// <summary>What a music ID sets the Wwise states to: part of the game's music table.</summary>
 [StructLayout(LayoutKind.Explicit, Size = 0x41)]
 public unsafe struct BgmSelector
 {

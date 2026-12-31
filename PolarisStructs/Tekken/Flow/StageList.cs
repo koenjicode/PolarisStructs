@@ -2,8 +2,7 @@ namespace PolarisStructs.Tekken.Flow;
 
 /// <summary>The game's stage select. With <see cref="UseQuickSelect"/> it is the stage list of the Quick Select panel
 /// (<c>WBP_UI_QuickSelect_SS</c>). Create one, set it up, <see cref="Start"/> it, and <see cref="Destroy"/> it once
-/// <see cref="IsFinished"/>. It runs on the game's task system: it loads, takes input, plays its sounds and fills the button help
-/// itself. The name is ours.</summary>
+/// <see cref="IsFinished"/>. It updates itself on the game's task system.</summary>
 [GenerateInterop]
 [StructLayout(LayoutKind.Explicit, Size = 0x118)]
 public unsafe partial struct StageList

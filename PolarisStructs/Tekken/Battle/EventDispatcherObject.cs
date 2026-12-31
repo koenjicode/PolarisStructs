@@ -3,9 +3,10 @@ using PolarisStructs.Unreal.CoreUObject;
 
 namespace PolarisStructs.Tekken.Battle;
 
-/// <summary>The game's <c>UEventDispatcherObject</c>: about 115 Blueprint events of the battle, each fired with one struct of
-/// parameters. There is one per world. Only the events Hemisphere uses are mapped.</summary>
-/// <remarks>Offsets and field names are the game's own, from its reflection data.</remarks>
+/// <summary>The game's <c>UEventDispatcherObject</c>: about 115 Blueprint events of the battle, each fired with one
+/// struct of parameters. There is one per world.</summary>
+/// <remarks>Offsets and names come from the game's reflection data. A field's comment gives the game's name where ours
+/// differs.</remarks>
 [GenerateInterop]
 [Inherits<UObject>]
 [StructLayout(LayoutKind.Explicit, Size = 0x758)]
@@ -22,8 +23,8 @@ public unsafe partial struct EventDispatcherObject
     public const int OnWallHitOffset = 0x508;
     public const int OnWallBreakOffset = 0x518;
 
-    /// <summary>The current world's dispatcher, or null when its game mode has none. Call it on the game thread. +2EACE80 in the
-    /// build with PE timestamp 1794591136, behind the Blueprint function <c>GetEventDispatcherObject</c>.</summary>
+    /// <summary>The current world's dispatcher, or null when its game mode has none. Call it on the game thread.
+    /// +2EACE80 in 3.03, behind the Blueprint function <c>GetEventDispatcherObject</c>.</summary>
     [MemberFunction("40 53 48 83 EC 20 E8 ?? ?? ?? ?? 48 8B D8 48 85 C0 74 74 E8 ?? ?? ?? ?? 48 8B 4B 10 48 83 C0 30 48 63 50 08 3B 51 38 7F 5E 48 8B 49 30 48 39 04 D1 75 54 48 8B 8B A0 03 00 00")]
     public static partial EventDispatcherObject* Instance();
 
@@ -69,7 +70,6 @@ public enum ZoneType : byte
 [StructLayout(LayoutKind.Explicit, Size = 0x20)]
 public struct EventOnZoneBeginParam
 {
-    /// <summary>player_id</summary>
     [FieldOffset(0x0)] public int PlayerId;
 
     /// <summary>zone_type</summary>
@@ -83,13 +83,10 @@ public struct EventOnZoneBeginParam
 [StructLayout(LayoutKind.Explicit, Size = 0x8)]
 public struct EventOnZoneEndParam
 {
-    /// <summary>player_id</summary>
     [FieldOffset(0x0)] public int PlayerId;
 
-    /// <summary>is_doing_zone</summary>
     [FieldOffset(0x4)] public bool IsDoingZone;
 
-    /// <summary>is_rage</summary>
     [FieldOffset(0x5)] public bool IsRage;
 }
 
@@ -97,10 +94,8 @@ public struct EventOnZoneEndParam
 [StructLayout(LayoutKind.Explicit, Size = 0x8)]
 public struct EventOnTimeUpParam
 {
-    /// <summary>WinningPlayerId</summary>
     [FieldOffset(0x0)] public int WinningPlayerId;
 
-    /// <summary>bMatchDraw</summary>
     [FieldOffset(0x4)] public bool IsMatchDraw;
 
     /// <summary>bGameDecided; the game always passes false (+5A8ADF0)</summary>
@@ -111,16 +106,12 @@ public struct EventOnTimeUpParam
 [StructLayout(LayoutKind.Explicit, Size = 0x8)]
 public struct EventOnRageStateChangedParam
 {
-    /// <summary>player_id</summary>
     [FieldOffset(0x0)] public int PlayerId;
 
-    /// <summary>isRage</summary>
     [FieldOffset(0x4)] public bool IsRage;
 
-    /// <summary>isZone</summary>
     [FieldOffset(0x5)] public bool IsZone;
 
-    /// <summary>isResume</summary>
     [FieldOffset(0x6)] public bool IsResume;
 }
 
@@ -128,7 +119,6 @@ public struct EventOnRageStateChangedParam
 [StructLayout(LayoutKind.Explicit, Size = 0x4)]
 public struct EventOnRageArtsBeginParam
 {
-    /// <summary>player_id</summary>
     [FieldOffset(0x0)] public int PlayerId;
 }
 
@@ -136,7 +126,6 @@ public struct EventOnRageArtsBeginParam
 [StructLayout(LayoutKind.Explicit, Size = 0x4)]
 public struct EventOnRageArtsEndParam
 {
-    /// <summary>player_id</summary>
     [FieldOffset(0x0)] public int PlayerId;
 }
 
@@ -144,19 +133,14 @@ public struct EventOnRageArtsEndParam
 [StructLayout(LayoutKind.Explicit, Size = 0x40)]
 public struct EventOnHitParam
 {
-    /// <summary>DamageCauser</summary>
     [FieldOffset(0x0)] public int DamageCauser;
 
-    /// <summary>hit_player_id</summary>
     [FieldOffset(0x4)] public int HitPlayerId;
 
-    /// <summary>Damage</summary>
     [FieldOffset(0x8)] public int Damage;
 
-    /// <summary>position</summary>
     [FieldOffset(0x10)] public FVector Position;
 
-    /// <summary>HitDirectionNormal</summary>
     [FieldOffset(0x28)] public FVector HitDirectionNormal;
 }
 
@@ -164,16 +148,12 @@ public struct EventOnHitParam
 [StructLayout(LayoutKind.Explicit, Size = 0x38)]
 public struct EventOnGuardParam
 {
-    /// <summary>DamageCauser</summary>
     [FieldOffset(0x0)] public int DamageCauser;
 
-    /// <summary>Damage</summary>
     [FieldOffset(0x4)] public int Damage;
 
-    /// <summary>position</summary>
     [FieldOffset(0x8)] public FVector Position;
 
-    /// <summary>HitDirectionNormal</summary>
     [FieldOffset(0x20)] public FVector HitDirectionNormal;
 }
 
@@ -181,16 +161,12 @@ public struct EventOnGuardParam
 [StructLayout(LayoutKind.Explicit, Size = 0x40)]
 public struct EventOnWallHitParam
 {
-    /// <summary>player_id</summary>
     [FieldOffset(0x0)] public int PlayerId;
 
-    /// <summary>position</summary>
     [FieldOffset(0x8)] public FVector Position;
 
-    /// <summary>Direction</summary>
     [FieldOffset(0x20)] public FVector Direction;
 
-    /// <summary>Damage</summary>
     [FieldOffset(0x38)] public int Damage;
 }
 
@@ -198,15 +174,11 @@ public struct EventOnWallHitParam
 [StructLayout(LayoutKind.Explicit, Size = 0x38)]
 public struct EventOnWallBreakParam
 {
-    /// <summary>position</summary>
     [FieldOffset(0x0)] public FVector Position;
 
-    /// <summary>Direction</summary>
     [FieldOffset(0x18)] public FVector Direction;
 
-    /// <summary>wall_attribute</summary>
     [FieldOffset(0x30)] public int WallAttribute;
 
-    /// <summary>player_id</summary>
     [FieldOffset(0x34)] public int PlayerId;
 }

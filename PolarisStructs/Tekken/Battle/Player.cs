@@ -2,9 +2,8 @@ using PolarisStructs.Tekken.Common;
 
 namespace PolarisStructs.Tekken.Battle;
 
-/// <summary>A fighter in battle: the player entry + 0x90. The name is ours (no type info).</summary>
-/// <remarks>Offsets come from static analysis of the build with PE timestamp 1794591136 (Ghidra notes,
-/// <c>player.md</c>) and have not all been confirmed in game yet.</remarks>
+/// <summary>A fighter in battle: the player entry + 0x90.</summary>
+/// <remarks>Offsets are from 3.03 (Ghidra notes, <c>player.md</c>). Not all are confirmed in game.</remarks>
 [GenerateInterop]
 [StructLayout(LayoutKind.Explicit, Size = 0x64B0)]
 public unsafe partial struct Player
@@ -28,8 +27,7 @@ public unsafe partial struct Player
     /// <summary><see cref="BaseRotation"/> as an angle in radians.</summary>
     [FieldOffset(0x190)] public float BaseAngle;
 
-    /// <summary>Height of the floor under the fighter, in Tekken units. The game's Blueprint library uses it as the height of the
-    /// fighter's base position (+1925670).</summary>
+    /// <summary>Height of the floor under the fighter, in Tekken units (read by +1925670).</summary>
     [FieldOffset(0x360)] public float FloorHeight;
 
     /// <summary>Frames into the current move, starting at 1.</summary>
@@ -92,8 +90,8 @@ public unsafe partial struct Player
     [MemberFunction("40 53 48 83 EC 20 48 8D 99 10 25 00 00 48 8B CB")]
     public partial bool IsHeatActive();
 
-    /// <summary>Asks the game's moveset requirement check about this fighter, against its <see cref="Opponent"/>: the same code a
-    /// move uses to decide whether it can come out. Battle only, on the game thread.</summary>
+    /// <summary>Runs the check a move uses to decide whether it can come out, against the <see cref="Opponent"/>.
+    /// Battle only, on the game thread.</summary>
     /// <param name="requirementId">What to check, such as <see cref="MovesetRequirement.SelfIsBear"/>.</param>
     /// <param name="value">The requirement's first parameter, such as the health for
     /// <see cref="MovesetRequirement.SelfHealthBelow"/>. 0 for checks that have none.</param>

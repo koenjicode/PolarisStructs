@@ -3,9 +3,9 @@ using PolarisStructs.Unreal.CoreUObject;
 
 namespace PolarisStructs.Tekken.Flow;
 
-/// <summary>The game's text entry dialog, used for the session name of Player Match. <see cref="Create"/> also opens it: a task
-/// loads the widget, <c>WBP_UI_PM_SessionName</c>, and shows it. Wait for <see cref="HasClosed"/>, read the result and
-/// <see cref="Destroy"/> it. The title and the limits are in the widget's Blueprint. The name is ours.</summary>
+/// <summary>The game's text entry dialog, used for the session name of Player Match. <see cref="Create"/> also opens
+/// it: a task loads the widget, <c>WBP_UI_PM_SessionName</c>, and shows it. Wait for <see cref="HasClosed"/>, read the
+/// result and <see cref="Destroy"/> it. The title and the limits are in the widget's Blueprint.</summary>
 [GenerateInterop]
 [StructLayout(LayoutKind.Explicit, Size = 0x60)]
 public unsafe partial struct TextInputDialog
@@ -32,8 +32,7 @@ public unsafe partial struct TextInputDialog
     public partial StdString* GetText();
 }
 
-/// <summary>The widget of a <see cref="TextInputDialog"/>, <c>UPolarisUMGSessionNameDialog</c>. Only the member Hemisphere needs
-/// is mapped.</summary>
+/// <summary>The widget of a <see cref="TextInputDialog"/>, <c>UPolarisUMGSessionNameDialog</c>.</summary>
 [StructLayout(LayoutKind.Explicit, Size = 0x340)]
 public struct TextInputWidget
 {

@@ -1,8 +1,7 @@
 ﻿namespace PolarisStructs.Tekken.Flow;
 
-/// <summary>Game modes, as the IDs of the sequence objects that run them. The main menu picks one when an item is
-/// decided; the sequence manager builds the matching sequence. Only modes with clear evidence are named; the
-/// game has about 75 (0..0x4A).</summary>
+/// <summary>Game modes, as the IDs of the sequences that run them. The game has about 75 (0..0x4A); only the ones we
+/// are sure of are named.</summary>
 public enum GameMode
 {
     /// <summary>Arcade Battle (its sequence has the difficulty select and arcade game-over scenes).</summary>
@@ -35,8 +34,8 @@ public enum GameMode
     Gallery = 0x2E,
 }
 
-/// <summary>Screens ("scenes") a sequence switches between. A scene's ID is the key it is stored under in its
-/// sequence; the names come from the game's own class names (kamui::scene::*Scene).</summary>
+/// <summary>Screens ("scenes") a sequence switches between. The names come from the game's classes
+/// (kamui::scene::*Scene).</summary>
 public enum SceneId : uint
 {
     None = 0,
@@ -56,7 +55,7 @@ public enum SceneId : uint
     Battle = 0x76086B58,
 
     /// <summary>The battle of Practice, which has a scene of its own: its class derives from <see cref="Battle"/>'s
-    /// (constructor +5CD4DA0). The name is ours.</summary>
+    /// (constructor +5CD4DA0).</summary>
     PracticeBattle = 0x42597774,
     GameOver = 0x140B7354,
     ArcadeGameOver = 0x850C2174,
@@ -66,12 +65,10 @@ public enum SceneId : uint
     ReplaySelect = 0x4BD1C456,
 }
 
-/// <summary>A game mode's sequence (kamui::sequence): owns the mode's scenes, switches between them as each one
-/// finishes, and asks the sequence manager for the next mode through <see cref="SequenceControl"/>. The base layout
-/// is shared by every mode; each mode's class adds fields after +0x88.</summary>
-/// <remarks>Every frame the sequence manager calls the current sequence's update (vtable +0x8) with a
-/// <see cref="SequenceControl"/>. Updates start with <see cref="UpdateScene"/>, which runs the current scene;
-/// the sequence then reads the scene's result from the control block and changes scene or mode.</remarks>
+/// <summary>A game mode's sequence (kamui::sequence): owns the mode's scenes, switches between them, and asks for the
+/// next mode through <see cref="SequenceControl"/>. Each mode's class adds fields after +0x88.</summary>
+/// <remarks>The sequence manager calls the update (vtable +0x8) every frame. It runs <see cref="UpdateScene"/>, then
+/// reads the scene's result and changes scene or mode.</remarks>
 [GenerateInterop]
 [StructLayout(LayoutKind.Explicit, Size = 0x88)]
 public unsafe partial struct GameSequence
@@ -82,20 +79,18 @@ public unsafe partial struct GameSequence
     /// <summary>Key of the mode's context in the game context.</summary>
     [FieldOffset(0xC)] public uint ModeHash;
 
-    /// <summary>Head (sentinel) of the list of the sequence's scenes: the nodes of a <c>std::unordered_map</c> from
-    /// <see cref="SceneId"/> to the scene, created the first time the sequence changes to it. Use
-    /// <see cref="FindScene"/>.</summary>
+    /// <summary>Head of the scene list, the nodes of a <c>std::unordered_map</c>. A scene is added the first time the
+    /// sequence changes to it. Use <see cref="FindScene"/>.</summary>
     [FieldOffset(0x20)] public SceneNode* SceneList;
 
     /// <summary>The scene running now.</summary>
     [FieldOffset(0x70)] public SceneId CurrentScene;
 
-    /// <summary>Task context of the last update (from <see cref="SequenceControl.TaskContext"/>); the scene changes
-    /// hand it to the scene they end.</summary>
+    /// <summary><see cref="SequenceControl.TaskContext"/> of the last update. The scene changes need it.</summary>
     [FieldOffset(0x78)] public void* TaskContext;
 
-    /// <summary>Runs the current scene for one frame (+5D3D530). Stores <see cref="SequenceControl.TaskContext"/>
-    /// in <see cref="TaskContext"/>; the scene writes its result into the control block.</summary>
+    /// <summary>Runs the current scene for one frame (+5D3D530) and sets <see cref="TaskContext"/>. The scene writes
+    /// its result into the control block.</summary>
     [MemberFunction("48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 30 48 8B 42 18")]
     public partial void UpdateScene(SequenceControl* control);
 
@@ -120,8 +115,8 @@ public unsafe partial struct GameSequence
     [MemberFunction("E8 ?? ?? ?? ?? 48 83 C4 50 41 5E 5F 5E 5B 5D C3 BE 01 00 00 00", 1)]
     public partial void ChangeToDifficultySelect(GameMode* mode);
 
-    /// <summary>Changes to the loading screen before a battle (+5CFE8D0). Versus then calls its sequence's
-    /// vtable +0x38, which fills the versus rules (match type, rounds, seed) into <see cref="Match.MatchSettings"/>.</summary>
+    /// <summary>Changes to the loading screen before a battle (+5CFE8D0). Versus calls <see cref="PrepareVersusMatch"/>
+    /// right after it.</summary>
     [MemberFunction("E8 ?? ?? ?? ?? 48 8B CB E8 ?? ?? ?? ?? 0F B6 D0", 1)]
     public partial void ChangeToMakuai(GameMode* mode);
 
@@ -149,11 +144,9 @@ public unsafe partial struct GameSequence
         return null;
     }
 
-    /// <summary>
-    /// Versus only: fills the versus rules (match type, round count, random seed) into
-    /// <see cref="Match.MatchSettings"/>, through the sequence's vtable +0x38 (+5D5D6A0). Versus calls it right after
-    /// <see cref="ChangeToMakuai"/>. Other modes' sequences have other functions in that slot.
-    /// </summary>
+    /// <summary>Fills the versus rules (match type, rounds, random seed) into <see cref="Match.MatchSettings"/>
+    /// (+5D5D6A0, vtable +0x38). Versus calls it right after <see cref="ChangeToMakuai"/>. Versus only: other modes
+    /// have other functions in that slot.</summary>
     public void PrepareVersusMatch()
     {
         fixed (GameSequence* self = &this)
@@ -190,9 +183,9 @@ public unsafe struct SceneNode
     [FieldOffset(0x18)] public void* Scene;
 }
 
-/// <summary>The block the sequence manager passes to the current sequence every frame (a local of the manager's
-/// tick). Scenes report through <see cref="SceneResult"/>; a sequence asks for another mode by setting
-/// <see cref="NextMode"/> and <see cref="ChangeMode"/>. The name is ours.</summary>
+/// <summary>The block the sequence manager passes to the current sequence every frame. Scenes report through
+/// <see cref="SceneResult"/>; a sequence asks for another mode by setting <see cref="NextMode"/> and
+/// <see cref="ChangeMode"/>.</summary>
 [StructLayout(LayoutKind.Explicit, Size = 0x20)]
 public unsafe struct SequenceControl
 {

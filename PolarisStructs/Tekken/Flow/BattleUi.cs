@@ -112,7 +112,7 @@ public unsafe struct PauseMenuItemNode
     [FieldOffset(0xC0)] public nint Action;
 }
 
-/// <summary>The HUD of a battle. Only the fields Hemisphere needs are mapped. The name is ours.</summary>
+/// <summary>The HUD of a battle.</summary>
 [GenerateInterop]
 [StructLayout(LayoutKind.Explicit, Size = 0x198)]
 public unsafe partial struct BattleHud
@@ -125,7 +125,7 @@ public unsafe partial struct BattleHud
     public partial void CreateWidget();
 }
 
-/// <summary>The HUD widget of <see cref="BattleHud.Widget"/>. The name is ours.</summary>
+/// <summary>The HUD widget of <see cref="BattleHud.Widget"/>.</summary>
 [GenerateInterop]
 [StructLayout(LayoutKind.Explicit, Size = 0x8)]
 public unsafe partial struct BattleHudWidget
@@ -141,7 +141,7 @@ public unsafe partial struct BattleHudWidget
     public partial void SetVersionVisibility(bool visible);
 }
 
-/// <summary>Battle UI checks that are not tied to an object. The name is ours.</summary>
+/// <summary>Battle UI checks that are not tied to an object.</summary>
 [GenerateInterop]
 [StructLayout(LayoutKind.Explicit, Size = 0x1)]
 public unsafe partial struct BattleUiChecks

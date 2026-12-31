@@ -35,8 +35,8 @@ public unsafe partial struct UStruct
 public unsafe partial struct UClass
 {
     /// <summary>The function named <paramref name="name"/> on this class, or on its parents when
-    /// <paramref name="includeSuper"/> is 1. Null if there is none. +30C5B80 in the build with PE timestamp
-    /// 1794591136; it is what the game's <c>FindFunctionChecked</c> calls.</summary>
+    /// <paramref name="includeSuper"/> is 1. Null if there is none. +30C5B80 in 3.03; it is what the game's
+    /// <c>FindFunctionChecked</c> calls.</summary>
     [MemberFunction("48 89 54 24 10 53 55 56 57 41 57 48 83 EC 20 48 8B F1")]
     public partial UFunction* FindFunctionByName(FName name, int includeSuper);
 }

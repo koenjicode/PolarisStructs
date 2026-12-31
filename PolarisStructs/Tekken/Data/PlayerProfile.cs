@@ -1,6 +1,6 @@
 namespace PolarisStructs.Tekken.Data;
 
-/// <summary>The local player's profile values that are not in <see cref="SaveData"/>. The name is ours.</summary>
+/// <summary>The local player's profile values that are not in <see cref="SaveData"/>.</summary>
 [GenerateInterop]
 [StructLayout(LayoutKind.Explicit, Size = 0x1)]
 public unsafe partial struct PlayerProfile
