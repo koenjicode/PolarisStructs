@@ -25,6 +25,13 @@ public unsafe partial struct Player
     /// <summary>Facing angle, fixed point.</summary>
     [FieldOffset(0x17E)] public short BaseRotation;
 
+    /// <summary><see cref="BaseRotation"/> as an angle in radians.</summary>
+    [FieldOffset(0x190)] public float BaseAngle;
+
+    /// <summary>Height of the floor under the fighter, in Tekken units. The game's Blueprint library uses it as the height of the
+    /// fighter's base position (+1925670).</summary>
+    [FieldOffset(0x360)] public float FloorHeight;
+
     /// <summary>Frames into the current move, starting at 1.</summary>
     [FieldOffset(0x390)] public int MoveFrame;
 
@@ -59,6 +66,15 @@ public unsafe partial struct Player
 
     /// <summary><see cref="ControlKind"/> of a fighter the CPU plays.</summary>
     public const int ControlledByCpu = 1;
+
+    /// <summary>Puts the fighter somewhere else, as the game does when a round starts and when Practice resets the positions
+    /// (+192DBE0). It writes every copy of the position and rotation, and doesn't look at walls or the other fighter.</summary>
+    /// <param name="position">The place, in Tekken units. Only X and Z are used.</param>
+    /// <param name="rotation">The new <see cref="BaseRotation"/>.</param>
+    /// <param name="angle">The new <see cref="BaseAngle"/>: the same rotation in radians.</param>
+    /// <param name="floorHeight">The new <see cref="FloorHeight"/>.</param>
+    [MemberFunction("F3 0F 10 0A 0F 28 E3 F3 0F 10 5C 24 28 F3 0F 11 89 30 02 00 00")]
+    public partial void Place(Vector3* position, short rotation, float angle, float floorHeight);
 
     /// <summary>A move by ID from this player's moveset; bit 15 of the ID marks an alias (+190FE00).</summary>
     [MemberFunction("4C 8B 81 50 3B 00 00 4D 85 C0 0F 84 ?? ?? ?? ??")]
