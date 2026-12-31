@@ -18,8 +18,9 @@ public unsafe partial struct MatchSettings
         return context == null ? null : context->GetMatchSettings();
     }
 
-    /// <summary>Kind of match the settings were made for (+0x0). Seen: 1 online (the setter also resets online
-    /// fields), 2 Arcade, 5 story and stage select, 6 versus. The pause menu and the after-battle screens follow it, not the
+    /// <summary>Kind of match the settings were made for (+0x0). Seen: 1 Practice (the setter +5A8EC00 also
+    /// resets its options), 2 Arcade, 4 online match, 5 story and stage select, 6 versus, 0xC Tekken Ball. Practice while waiting
+    /// for an online match is 1 too. The pause menu and the after-battle screens follow it, not the
     /// game mode.</summary>
     [FieldOffset(0x0)] public int MatchType;
 
