@@ -6,6 +6,9 @@ public enum GameMode
 {
     /// <summary>Arcade Battle (its sequence has the difficulty select and arcade game-over scenes).</summary>
     Arcade = 0x01,
+
+    /// <summary>The start-up screens and the title screen.</summary>
+    Title = 0x03,
     MainMenu = 0x05,
 
     /// <summary>The main story (first item of the Story tab).</summary>
@@ -13,6 +16,25 @@ public enum GameMode
 
     /// <summary>The DLC story (the Story tab item with the DLC story text).</summary>
     StoryDlc = 0x0A,
+    CharacterEpisodes = 0x0C,
+    FightLounge = 0x0D,
+
+    /// <summary>Watching someone else's match.</summary>
+    Spectating = 0x0E,
+    TekkenShop = 0x0F,
+    Leaderboards = 0x10,
+
+    /// <summary>A Player Match room.</summary>
+    PlayerMatchRoom = 0x14,
+
+    /// <summary>Player Match, before the player is in a room.</summary>
+    PlayerMatch = 0x16,
+
+    /// <summary>The battle of an online match of any kind.</summary>
+    OnlineBattle = 0x17,
+
+    /// <summary>Between choosing Ranked and waiting for the match in <see cref="Practice"/>.</summary>
+    OnlineMatchSetup = 0x18,
 
     /// <summary>Versus, 1P vs 2P: both slots <see cref="Match.PlayerControlType.Human"/>; starts on character select.</summary>
     VersusPlayerVsPlayer = 0x1A,
@@ -23,8 +45,15 @@ public enum GameMode
     /// <summary>Versus, CPU vs CPU: both slots CPU; starts on character select.</summary>
     VersusCpuVsCpu = 0x1C,
 
-    /// <summary>Practice: the main menu's Practice item (menu mode 7). Its sequence opens character select first.</summary>
+    /// <summary>Practice: the main menu's Practice item (menu mode 7). Its sequence opens character select first.
+    /// Waiting for an online match also runs it.</summary>
     Practice = 0x1E,
+
+    /// <summary>Watching a replay.</summary>
+    Replay = 0x1F,
+
+    /// <summary>The Replay &amp; Tips menu.</summary>
+    ReplayAndTips = 0x21,
 
     /// <summary>Tekken Ball, 1P vs 2P (main menu mode 0x24, parameter 1). Opens character select first.</summary>
     TekkenBallPlayerVsPlayer = 0x22,
@@ -32,6 +61,21 @@ public enum GameMode
     /// <summary>Tekken Ball, 1P vs CPU (main menu mode 0x24, parameter 2). Opens character select first.</summary>
     TekkenBallPlayerVsCpu = 0x23,
     Gallery = 0x2E,
+    Options = 0x2F,
+    Accessibility = 0x3D,
+    Jukebox = 0x3E,
+
+    /// <summary>Choosing a character to customise, and dressing them.</summary>
+    CharacterCustomization = 0x40,
+    PlayerCustomization = 0x41,
+    PlayData = 0x45,
+    Community = 0x46,
+
+    /// <summary>Waiting for an online Tekken Ball match.</summary>
+    TekkenBallQueue = 0x49,
+
+    /// <summary>Waiting for a Ghost vs Ghost match.</summary>
+    GhostVsGhostQueue = 0x4A,
 }
 
 /// <summary>Screens ("scenes") a sequence switches between. The names come from the game's classes
