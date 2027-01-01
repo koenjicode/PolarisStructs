@@ -76,20 +76,20 @@ public unsafe partial struct FighterRecord
     [FieldOffset(0x084)] public ModeRecord ArcadeBattle;
     [FieldOffset(0x0E4)] public ModeRecord RankedMatch;
     [FieldOffset(0x114)] public ModeRecord QuickMatch;
-    [FieldOffset(0x144)] public ModeRecord PlayerMatch;
-    [FieldOffset(0x174)] public ModeRecord GroupMatch;
+    [FieldOffset(0x144)] public ModeRecord GroupMatch;
+    [FieldOffset(0x174)] public ModeRecord PlayerMatch;
     [FieldOffset(0x1D4)] public ModeRecord ArcadeQuest;
 }
 
-/// <summary>A fighter's results in one mode. The screen shows <see cref="Wins"/> as wins and the sum of the three
-/// counts as battles; the other two are probably losses and draws.</summary>
+/// <summary>A fighter's results in one mode. The screen shows <see cref="Wins"/> and the sum of the three
+/// counts as battles.</summary>
 [GenerateInterop]
 [StructLayout(LayoutKind.Explicit, Size = 0x30)]
 public unsafe partial struct ModeRecord
 {
     [FieldOffset(0x00)] public ObscuredInt Wins;
-    [FieldOffset(0x08)] public ObscuredInt Count2;
-    [FieldOffset(0x10)] public ObscuredInt Count3;
+    [FieldOffset(0x08)] public ObscuredInt Losses;
+    [FieldOffset(0x10)] public ObscuredInt Draws;
 
     /// <summary>Longest winning streak; the screen only shows it for online modes.</summary>
     [FieldOffset(0x20)] public ObscuredInt LongestWinStreak;

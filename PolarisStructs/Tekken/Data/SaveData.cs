@@ -69,7 +69,7 @@ public unsafe partial struct SaveData
     /// <summary>Whether Tournament Settings are on. Which of them, is in <see cref="Tournament"/>.</summary>
     [FieldOffset(0x11A1B0)] public bool TournamentEnabled;
 
-    /// <summary>"Controller Vibration Settings", by its place next to the other options; not confirmed.</summary>
+    /// <summary>"Controller Vibration Settings".</summary>
     [FieldOffset(0x11A1B1)] public bool ControllerVibration;
 
     /// <summary>"Cross-Platform Play" (read by LobbyGetGameSettingCrossPlayFlag).</summary>
