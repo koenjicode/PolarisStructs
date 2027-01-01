@@ -180,6 +180,10 @@ Write two characters per byte and `??` for a wildcard. Use wildcards for relativ
 
 `tools/sigmaker.py` makes and checks signatures with Ghidra. It has fixed paths to a Ghidra setup outside this repository, so change the paths at the top of the file before you use it.
 
+## Contributing
+
+Contributions are welcome! Before you open a pull request, please read the [contribution guidelines](CONTRIBUTING.md).
+
 ## LLM usage
 
 This codebase uses LLMs in the following areas:
@@ -188,7 +192,7 @@ This codebase uses LLMs in the following areas:
 - code assistance with the structs and tools
 - drafting documentation and comments
 
-I take responsibility for every line of code in PolarisStructs.
+Every change that goes into PolarisStructs has been reviewed and and I take responsibility for what gets merged.
 
 ## Credits
 
