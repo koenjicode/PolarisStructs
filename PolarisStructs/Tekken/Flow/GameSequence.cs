@@ -83,6 +83,10 @@ public enum GameMode
 public enum SceneId : uint
 {
     None = 0,
+
+    /// <summary>The starting logos, before <see cref="Title"/>. It starts its work on its first update, so skipping its
+    /// updates holds it.</summary>
+    Logo = 0x5C0F39D1,
     Title = 0x2B24A314,
     MainMenu = 0x3BE1F578,
 
